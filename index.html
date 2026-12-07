@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--q: 1">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,10 +18,10 @@
 <meta property="og:image" content="https://kilejones-alt.github.io/understanding-antizionism/assets/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-/* VOICE: assured, quiet, exact. The page only points the way; every movement is timed to the millisecond.
-   IDEA: reeded glass. The logo's three bars multiply into a sheet of ribbed glass,
-   and the Center's colours move behind it.
-   PICTURE: the glass itself, full screen, bending around the cursor.
+/* VOICE: assured, quiet, exact. The page only points the way; one movement, done perfectly.
+   IDEA: reeded glass. The logo's three bars multiply into a sheet of ribbed glass. The Center's name
+   is formed inside the glass: it starts broken into slices behind the ribs and comes forward into focus.
+   PICTURE: the glass itself, full screen, bending around the cursor, letters included.
    COLOUR and TYPE: navy and plum as light moving through near-black glass; paper only for lettering.
    Schibsted Grotesk.
    LAYOUT: one screen. The Center's name, very large, its longest line running edge to edge;
@@ -61,14 +61,14 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--paper); outline-offset: 6px; border-radius: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- the glass ---------- */
+/* ---------- the glass, and the letters drawn inside it ---------- */
 .glass { position: fixed; inset: 0; z-index: 0; background: var(--deep); }
 .glass canvas { display: block; width: 100%; height: 100%; }
 .glass::after {   /* fine grain over everything, like frosted glass */
   content: "";
   position: absolute;
   inset: 0;
-  opacity: .06;
+  opacity: .055;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.1 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 240px;
@@ -90,21 +90,14 @@ a { color: inherit; }
 }
 @keyframes drift { to { background-position: 100% 60%; } }
 
-/* ---------- the logo's bars, drawn at the start ---------- */
+/* ---------- the logo's bars, drawn at the start (moved by the script, frame by frame) ---------- */
 .boot { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
 .boot span { display: flex; gap: 8px; }
 .boot i { display: block; width: 7px; height: 76px; border-radius: 2px; background: var(--paper); transform: scaleY(0); }
 .boot i:nth-child(2) { background: #9a6a97; }
 .boot i:nth-child(3) { background: #7D8798; }
-.go .boot i { animation: boot calc(var(--q) * 1650ms) var(--ease) both; animation-delay: calc(var(--q) * var(--n) * 90ms); }
-@keyframes boot {
-  0%   { transform: scaleY(0); opacity: 1; }
-  36%  { transform: scaleY(1); opacity: 1; }
-  54%  { transform: scaleY(1); opacity: 1; }
-  100% { transform: scaleY(13); opacity: 0; }
-}
 
-/* ---------- page frame: nothing but the type, and two quiet links ---------- */
+/* ---------- page frame: the name, the three ways in, and two quiet links ---------- */
 .home {
   position: relative;
   z-index: 2;
@@ -123,9 +116,7 @@ a { color: inherit; }
   padding: clamp(1rem, 2.2vw, 1.9rem) 0 0;
   list-style: none;
   opacity: 0;
-  transition: opacity 1.2s var(--ease) calc(var(--q) * 3300ms);
 }
-.go .menu { opacity: 1; }
 .menu a {
   position: relative;
   display: inline-block;
@@ -155,11 +146,8 @@ a { color: inherit; }
   line-height: .84;
   letter-spacing: -.055em;
   white-space: nowrap;
-  text-shadow: 0 .03em .4em rgb(0 0 0 / .35);
 }
 .name .row { display: block; width: max-content; }
-.name .ch { overflow: visible; }
-.name .ci::after { content: none; }
 
 /* ---------- the promise beneath it: three ways in ---------- */
 .doors { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .5rem 2rem; }
@@ -172,17 +160,7 @@ a { color: inherit; }
   line-height: 1.05;
   letter-spacing: -.02em;
   white-space: nowrap;
-  text-shadow: 0 .03em .4em rgb(0 0 0 / .35);
 }
-.wd { display: inline-block; white-space: nowrap; }
-.ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
-.ci { position: relative; display: inline-block; transform-origin: 0 100%; }
-.ci::after { content: attr(data-l); position: absolute; left: 0; top: 150%; }
-.hold { visibility: hidden; }
-.landed .door .ci { transition: transform .8s var(--ease) calc(var(--i) * 13ms); }
-.landed .door:hover .ci, .landed .door:focus-visible .ci { transform: translate3d(0, -150%, 0); }
-.doors:has(.door:hover) .door:not(:hover),
-.doors:has(.door:focus-visible) .door:not(:focus-visible) { opacity: .3; }
 
 /* narrower screens: the three ways in stack under the name */
 @media (max-width: 56rem) {
@@ -195,16 +173,15 @@ a { color: inherit; }
   .stage { align-content: space-between; }
 }
 
-/* ---------- the entrances ---------- */
-/* pixels: the name builds itself out of blocks of light, drawn on a clear sheet over the page */
-.fxc { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
-/* code: each letter of the three lines cycles through other characters until it locks */
-.dec .ch { overflow: visible; }
-.dec .ci::after { visibility: hidden; }
-.ci.off { opacity: 0; }
-.ci.scr { color: #A9B0C0; text-shadow: none; }
-.ci.lock { animation: lock .9s var(--ease); }
-@keyframes lock { from { color: #fff; text-shadow: 0 0 .2em rgb(255 255 255 / .85), 0 0 .6em rgb(170 120 170 / .7); } }
+/* while the glass draws the letters, the page's own letters stay exactly in place, unseen,
+   so they can still be read aloud, selected and clicked */
+.gltext .name__type, .gltext .door__line { color: transparent; }
+/* with no glass to draw them, the letters simply come into focus */
+.nogl .name__type, .nogl .door__line { animation: focus 1.6s var(--ease) both; }
+.nogl .door__line { animation-delay: .5s; }
+@keyframes focus { from { opacity: 0; filter: blur(12px); } }
+.nogl .doors:has(.door:hover) .door:not(:hover),
+.nogl .doors:has(.door:focus-visible) .door:not(:focus-visible) { opacity: .3; }
 
 /* only appears for someone moving through the page with the keyboard */
 .motion {
@@ -237,20 +214,15 @@ a { color: inherit; }
   pointer-events: none;
 }
 .flood.on { clip-path: circle(150vmax at var(--fx, 50%) var(--fy, 50%)); }
-
-/* for people who ask their device for less motion: the same sequence, without travel */
-.calm .door .ci { transform: none !important; }
-.calm .ci::after { display: none; }
-.calm .dec .ci { transition: opacity .6s ease; }
-.calm .boot i { animation-name: boot-calm; }
-@keyframes boot-calm { 0% { transform: scaleY(1); opacity: 0; } 40% { opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 .calm .flood { clip-path: none; opacity: 0; transition: opacity .35s ease; }
 .calm .flood.on { opacity: 1; }
+.calm.nogl .name__type, .calm.nogl .door__line { animation-name: fade; }
+@keyframes fade { from { opacity: 0; } }
 </style>
 </head>
 <body>
 <div class="glass" aria-hidden="true"><canvas id="glass"></canvas></div>
-<div class="boot" aria-hidden="true"><span><i style="--n: 0"></i><i style="--n: 1"></i><i style="--n: 2"></i></span></div>
+<div class="boot" aria-hidden="true"><span><i></i><i></i><i></i></span></div>
 
 <div class="home">
   <nav aria-label="Main">
@@ -263,17 +235,17 @@ a { color: inherit; }
   <main id="main" class="stage">
     <h1 class="name">
       <span class="sr">Center for Understanding Antizionism</span>
-      <span class="name__type" data-split aria-hidden="true">Center for|Understanding|Antizionism</span>
+      <span class="name__type" aria-hidden="true"><span class="row">Center for</span><span class="row">Understanding</span><span class="row">Antizionism</span></span>
     </h1>
     <nav class="doors" aria-label="Where to begin">
       <a class="door" href="history.html" data-c="navy" aria-label="Know the history. Go to History">
-        <span class="door__line" data-split aria-hidden="true">Know the history.</span>
+        <span class="door__line" aria-hidden="true">Know the history.</span>
       </a>
       <a class="door" href="claims.html" data-c="plum" aria-label="Spot the claims. Go to Claims">
-        <span class="door__line" data-split aria-hidden="true">Spot the claims.</span>
+        <span class="door__line" aria-hidden="true">Spot the claims.</span>
       </a>
       <a class="door" href="videos.html" data-c="black" aria-label="Answer with confidence. Go to Videos">
-        <span class="door__line" data-split aria-hidden="true">Answer with confidence.</span>
+        <span class="door__line" aria-hidden="true">Answer with confidence.</span>
       </a>
     </nav>
   </main>
@@ -294,48 +266,23 @@ a { color: inherit; }
   // a second visit in the same sitting gets a quicker version of the opening
   const q = store("cua-seen") ? .5 : 1;
   store("cua-seen", "1");
-  root.style.setProperty("--q", q);
 
   const PAL = {
     navy: [.078, .157, .294], plum: [.42, .247, .412], black: [.03, .035, .047], slate: [.29, .337, .408]
   };
   const HEX = { navy: "#14284B", plum: "#6B3F69", black: "#0A0C10", slate: "#4A5668" };
 
-  /* ---------- split each line into rows, words and letters ---------- */
-  const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
-  const lines = [...document.querySelectorAll("[data-split]")];
-  lines.forEach(el => {
-    const rows = el.textContent.trim().split("|");
-    el.textContent = "";
-    let i = 0;
-    rows.forEach((r, ri) => {
-      const row = mk("span", "row");
-      const words = r.trim().split(/\s+/);
-      words.forEach((w, wi) => {
-        const wd = mk("span", "wd");
-        for (const c of w) {
-          const ch = mk("span", "ch"), ci = mk("span", "ci");
-          ci.textContent = c; ci.dataset.l = c;
-          ci.style.setProperty("--i", i);
-          ch.appendChild(ci); wd.appendChild(ch); i++;
-        }
-        row.appendChild(wd);
-        if (wi < words.length - 1) row.appendChild(document.createTextNode(" "));
-      });
-      el.appendChild(row);
-      if (ri < rows.length - 1) el.appendChild(document.createTextNode(" "));
-    });
-  });
+  const home = document.querySelector(".home"), stage = document.querySelector(".stage");
   const nameEl = document.querySelector(".name__type");
   const nameRows = [...nameEl.querySelectorAll(".row")];
-  const doorLines = [...document.querySelectorAll(".door__line")];
-  const units = [...nameRows, ...doorLines];
-  units.forEach(u => u.classList.add("hold"));
-  // whatever happens, the words are never left hidden
-  setTimeout(() => units.forEach(u => u.classList.remove("hold")), 9000);
+  const doorsEl = document.querySelector(".doors");
+  const doors = [...document.querySelectorAll(".door")];
+  const doorLines = doors.map(d => d.querySelector(".door__line"));
+  const links = [...document.querySelectorAll("a[data-c]")];
+  const bars = [...document.querySelectorAll(".boot i")];
+  const menu = document.querySelector(".menu");
 
   /* ---------- size the name so its longest line runs exactly from edge to edge ---------- */
-  const home = document.querySelector(".home"), stage = document.querySelector(".stage");
   const fit = () => {
     const cs = getComputedStyle(home);
     const avail = home.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -345,21 +292,21 @@ a { color: inherit; }
     // on a wide, short screen, scale the name down so the name and the three lines still fit the height
     const room = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
     const own = nameEl.getBoundingClientRect().height;
-    const all = own + document.querySelector(".doors").getBoundingClientRect().height + parseFloat(getComputedStyle(stage).rowGap);
+    const all = own + doorsEl.getBoundingClientRect().height + parseFloat(getComputedStyle(stage).rowGap);
     if (all > room) { size *= Math.max(.3, (room - (all - own)) / own); nameEl.style.fontSize = size + "px"; }
   };
   fit();
-  addEventListener("resize", fit);
 
   /* ---------- the glass ---------- */
   const st = {
     mx: .64, my: .44, tmx: .64, tmy: .44, lastMove: -1e9,
     hc: PAL.navy.slice(), hk: 0, hover: null,
-    V: 0, T: 18, paused: keep("cua-motion") === "off"
+    V: 0, T: 18, paused: keep("cua-motion") === "off",
+    door: -1, dim: [1, 1, 1], sheen: [-10, -10, -10], tStart: -1, fonts: false, lt: 0
   };
   const canvas = document.getElementById("glass");
   const gl = canvas.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false });
-  let draw = () => {};
+  let draw = () => {}, paintText = () => {};
   let running = false;
   const NOISE = `
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -394,13 +341,21 @@ void main(){
  vec3 tint=mix(HC*.22,HC*1.4+.03,smoothstep(.03,.42,l));
  c=mix(c,tint,HK);
  gl_FragColor=vec4(c,1.);}`;
-  // the ribbed glass in front, drawn sharp
+  // the ribbed glass in front, drawn sharp, with the lettering formed inside it
   const GLASS = `precision highp float;
-uniform sampler2D S;uniform vec2 R;uniform vec2 M;uniform float N;uniform float B;uniform float V;uniform float L;
+uniform sampler2D S;uniform sampler2D X;
+uniform vec2 R;uniform vec2 M;uniform float N;uniform float B;uniform float V;uniform float L;
+uniform float TT;uniform float TOK;uniform float TM;uniform float DQ;uniform float LT;
+uniform vec4 NR;uniform vec4 R0;uniform vec4 R1;uniform vec4 R2;
+uniform vec4 TS;uniform vec4 SH;uniform vec3 SD;
 const vec3 DEEP=vec3(.01,.013,.02);
+const vec3 PAPER=vec3(.969,.953,.918);
+float hs(float n){return fract(sin(n*91.345+7.13)*47453.5453);}
+float eo(float x){return x>=1.?1.:1.-pow(2.,-10.*x);}
+float inR(vec2 p,vec4 r){return step(r.x,p.x)*step(p.x,r.z)*step(r.y,p.y)*step(p.y,r.w);}
 void main(){
  vec2 uv=gl_FragCoord.xy/R;float k=R.x/R.y;
- float lx=fract(uv.x*N);float s=lx*2.-1.;
+ float lx=fract(uv.x*N);float s=lx*2.-1.;float ri=floor(uv.x*N);
  vec2 dm=vec2((uv.x-M.x)*k,uv.y-M.y);float near=exp(-dot(dm,dm)*7.)*L;
  float g=B+1.7*near;
  vec2 su=vec2(uv.x-s*g*.5/N,uv.y+s*s*.012*g);
@@ -414,6 +369,46 @@ void main(){
  float e=abs(uv.x-.5),w=V*.62;
  c+=vec3(.8,.85,.9)*exp(-pow((e-w)*R.x/2.5,2.))*(1.-V)*.9;
  c=mix(DEEP,c,1.-smoothstep(w-.04,w+.004,e));
+ if(TOK>.5){
+  float h1=hs(ri),h2=hs(ri+3.1),h3=hs(ri+7.7);
+  float lens=near*.28*LT;
+  // the name comes forward through the glass, rib by rib, from behind into focus
+  if(inR(uv,NR)>.5){
+   float down=(NR.w-uv.y)/(NR.w-NR.y);
+   float pl=clamp((TT-TS.x-(((uv.x-NR.x)/(NR.z-NR.x))*.55+h1*.22+down*.3)*DQ)/(2.1*DQ),0.,1.);
+   float kk=TM>.5?0.:1.-eo(pl);
+   float wave=sin(ri*.83+1.7)*.6+(h2-.5)*.5;
+   vec2 d=vec2(-s*(kk*.95+lens*.5)/N+wave*kk*.045,(h3-.5)*kk*.018);
+   float cs=kk*.0022+lens*.0012;
+   vec3 cov=vec3(texture2D(X,uv+d+vec2(cs,0.)).r,texture2D(X,uv+d).r,texture2D(X,uv+d-vec2(cs,0.)).r);
+   if(kk>.02){
+    // still deep in the glass: out of focus
+    float bl=kk*kk*.012;
+    float soft=(texture2D(X,uv+d+vec2(bl,0.)).r+texture2D(X,uv+d-vec2(bl,0.)).r+texture2D(X,uv+d+vec2(0.,bl*k)).r+texture2D(X,uv+d-vec2(0.,bl*k)).r+cov.g)/5.;
+    cov=mix(cov,vec3(soft),smoothstep(.0,.7,kk)*.85);
+   }
+   float a=smoothstep(0.,.3,pl);
+   float sw=clamp((TT-SH.x)/(1.5*DQ),0.,1.);
+   float sheen=(SH.x>0.&&sw>0.&&sw<1.)?exp(-pow((uv.x*k*.5+uv.y*.45-mix(-.35,k*.5+.8,sw))*5.,2.))*.6:0.;
+   vec3 tc=PAPER*(1.+kk*1.1)+sheen;
+   c=mix(c,tc,clamp(cov*a,0.,1.));
+  }
+  // the three lines beneath, each its own way in
+  vec4 rr=vec4(0.,0.,1.,1.);float st=0.,dim=1.,sh=-10.,on=0.;
+  if(inR(uv,R0)>.5){rr=R0;st=TS.y;dim=SD.x;sh=SH.y;on=1.;}
+  else if(inR(uv,R1)>.5){rr=R1;st=TS.z;dim=SD.y;sh=SH.z;on=1.;}
+  else if(inR(uv,R2)>.5){rr=R2;st=TS.w;dim=SD.z;sh=SH.w;on=1.;}
+  if(on>.5){
+   float pl=clamp((TT-st-(((uv.x-rr.x)/(rr.z-rr.x))*.4+h1*.12)*DQ)/(1.15*DQ),0.,1.);
+   float kk=TM>.5?0.:1.-eo(pl);
+   vec2 d=vec2(-s*kk*.9/N+(sin(ri*.83+1.7)*.6+(h2-.5)*.5)*kk*.02,(h3-.5)*kk*.01);
+   float cv=texture2D(X,uv+d).g;
+   float a=smoothstep(0.,.3,pl);
+   float sw=clamp((TT-sh)/.8,0.,1.);
+   float sheen=(sw>0.&&sw<1.)?exp(-pow((uv.x-mix(rr.x,rr.z,sw))*k*24.,2.))*.75:0.;
+   c=mix(c,PAPER*dim*(1.+kk*1.1)+sheen,clamp(cv*a,0.,1.));
+  }
+ }
  gl_FragColor=vec4(c,1.);}`;
 
   const make = src => {
@@ -438,23 +433,82 @@ void main(){
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
-      .forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+    const texture = () => {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
+        .forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+      return t;
+    };
+    const tex = texture(), ttex = texture();
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3));
     const fb = gl.createFramebuffer();
-    let W = 1, H = 1, w1 = 1, h1 = 1, reeds = 30;
+    let W = 1, H = 1, w1 = 1, h1 = 1, reeds = 30, textOK = 0;
+    const rects = { NR: [0, 0, 0, 0], R0: [0, 0, 0, 0], R1: [0, 0, 0, 0], R2: [0, 0, 0, 0] };
+
+    // the lettering, drawn once onto a canvas of its own exactly where the page sets it:
+    // the name in red, the three lines in green, so the glass can tell them apart
+    const tcv = document.createElement("canvas"), tctx = tcv.getContext("2d");
+    paintText = () => {
+      if (!st.fonts) return;
+      const cr = canvas.getBoundingClientRect();
+      if (!cr.width || !cr.height) return;
+      const sx = W / cr.width, sy = H / cr.height;
+      tcv.width = W; tcv.height = H;
+      tctx.fillStyle = "#000";
+      tctx.fillRect(0, 0, W, H);
+      tctx.textBaseline = "alphabetic";
+      const range = document.createRange();
+      const paint = (el, colour) => {
+        const cs = getComputedStyle(el);
+        const size = parseFloat(cs.fontSize) * sy;
+        tctx.font = `${cs.fontWeight} ${size}px "Schibsted Grotesk"`;
+        const m = tctx.measureText("H");
+        const A = m.fontBoundingBoxAscent || size * .95, D = m.fontBoundingBoxDescent || size * .25;
+        tctx.fillStyle = colour;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let node; (node = walker.nextNode());) {
+          const text = node.nodeValue;
+          for (let i = 0; i < text.length; i++) {
+            if (!text[i].trim()) continue;
+            range.setStart(node, i); range.setEnd(node, i + 1);
+            const r = range.getBoundingClientRect();
+            if (!r.width) continue;
+            // each letter goes exactly where the page put it, kerning and spacing included
+            tctx.fillText(text[i], (r.left - cr.left) * sx, (r.top - cr.top + r.height * A / (A + D)) * sy);
+          }
+        }
+      };
+      nameRows.forEach(r => paint(r, "#f00"));
+      doorLines.forEach(l => paint(l, "#0f0"));
+      gl.bindTexture(gl.TEXTURE_2D, ttex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tcv);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      // where each piece of lettering may appear, with room around it for the slices to move
+      const area = (el, mx, my) => {
+        const r = el.getBoundingClientRect();
+        return [(r.left - cr.left - mx) / cr.width, 1 - (r.bottom - cr.top + my) / cr.height,
+                (r.right - cr.left + mx) / cr.width, 1 - (r.top - cr.top - my) / cr.height];
+      };
+      const nf = parseFloat(nameEl.style.fontSize) || 100;
+      rects.NR = area(nameEl, cr.width * .05, nf * .45);
+      doorLines.forEach((l, j) => { const f = parseFloat(getComputedStyle(l).fontSize); rects["R" + j] = area(l, f * .6, f * .28); });
+      textOK = 1;
+      if (!running) draw();
+    };
+
     const size = () => {
       const cw = Math.max(1, canvas.clientWidth), chh = Math.max(1, canvas.clientHeight);
-      const dpr = Math.min(devicePixelRatio || 1, 1.5);
-      const s = Math.min(dpr, 2400 / cw);
+      const s = Math.min(devicePixelRatio || 1, 2, 3200 / cw);
       W = canvas.width = Math.round(cw * s); H = canvas.height = Math.round(chh * s);
       w1 = Math.min(640, Math.round(cw / 2.5)); h1 = Math.max(1, Math.round(w1 * chh / cw));
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w1, h1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-      reeds = cw / reedWidth();
+      reeds = cw / (cw < 768 ? 30 : 44);
+      paintText();
       if (!running) draw();
     };
     const quad = P => {
@@ -463,6 +517,7 @@ void main(){
       gl.enableVertexAttribArray(P.a);
       gl.vertexAttribPointer(P.a, 2, gl.FLOAT, false, 0, 0);
     };
+    const DQ = q < 1 ? .7 : 1;
     draw = () => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
       gl.viewport(0, 0, w1, h1);
@@ -476,308 +531,123 @@ void main(){
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, W, H);
       quad(P2);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.uniform1i(P2.u.S, 0);
-      gl.uniform2f(P2.u.R, W, H);
-      gl.uniform2f(P2.u.M, st.mx, st.my);
-      gl.uniform1f(P2.u.N, reeds);
-      gl.uniform1f(P2.u.B, .95 + 2.4 * (1 - st.V));
-      gl.uniform1f(P2.u.V, st.V);
-      gl.uniform1f(P2.u.L, calm ? 0 : 1);
+      const u = P2.u;
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.S, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ttex); gl.uniform1i(u.X, 1);
+      gl.uniform2f(u.R, W, H);
+      gl.uniform2f(u.M, st.mx, st.my);
+      gl.uniform1f(u.N, reeds);
+      gl.uniform1f(u.B, .95 + 2.4 * (1 - st.V));
+      gl.uniform1f(u.V, st.V);
+      gl.uniform1f(u.L, calm ? 0 : 1);
+      const tt = st.tStart < 0 ? -1 : (performance.now() - st.tStart) / 1000;
+      gl.uniform1f(u.TT, tt);
+      gl.uniform1f(u.TOK, textOK && tt >= 0 ? 1 : 0);
+      gl.uniform1f(u.TM, calm ? 1 : 0);
+      gl.uniform1f(u.DQ, DQ);
+      gl.uniform1f(u.LT, st.lt);
+      gl.uniform4fv(u.NR, rects.NR); gl.uniform4fv(u.R0, rects.R0); gl.uniform4fv(u.R1, rects.R1); gl.uniform4fv(u.R2, rects.R2);
+      gl.uniform4f(u.TS, 1.15 * q, 2.55 * q, 2.72 * q, 2.89 * q);
+      gl.uniform4f(u.SH, 4.25 * q, st.sheen[0], st.sheen[1], st.sheen[2]);
+      gl.uniform3fv(u.SD, st.dim);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     new ResizeObserver(size).observe(canvas);
     size();
+    canvas.addEventListener("webglcontextlost", () => { root.classList.remove("gltext"); root.classList.add("nogl"); });
+    root.classList.add("gltext");
   } catch (err) {
     root.classList.add("nogl");
   }
-  // one rib of the glass is this many pixels wide
-  function reedWidth() { return (canvas.clientWidth || innerWidth) < 768 ? 30 : 44; }
 
-  /* ---------- the cursor bends the glass; with no cursor, the bend drifts on its own ---------- */
+  addEventListener("resize", () => { fit(); requestAnimationFrame(paintText); });
+
+  /* ---------- the cursor bends the glass, letters and all; with no cursor, the bend drifts on its own ---------- */
   addEventListener("pointermove", e => {
     st.tmx = e.clientX / innerWidth; st.tmy = 1 - e.clientY / innerHeight;
     st.lastMove = performance.now();
   }, { passive: true });
 
-  /* ---------- hovering a line washes the glass in that part's colour ---------- */
-  const links = [...document.querySelectorAll("a[data-c]")];
+  /* ---------- pointing at a line washes the glass in that part's colour, sends a light across it
+     and lets the other two lines fall back ---------- */
   links.forEach(a => {
-    const on = () => { st.hover = a.dataset.c; };
-    const off = () => { if (st.hover === a.dataset.c) st.hover = null; };
+    const j = doors.indexOf(a);
+    const on = () => {
+      st.hover = a.dataset.c;
+      if (j >= 0) { st.door = j; if (st.tStart >= 0) st.sheen[j] = (performance.now() - st.tStart) / 1000; }
+      start();
+    };
+    const off = () => { if (st.hover === a.dataset.c) st.hover = null; if (st.door === j) st.door = -1; start(); };
     a.addEventListener("pointerenter", on); a.addEventListener("focus", on);
     a.addEventListener("pointerleave", off); a.addEventListener("blur", off);
   });
 
-  /* ---------- the steady motion of the glass ---------- */
+  /* ---------- the opening sequence and the steady motion after it ---------- */
   const t0 = performance.now();
   let last = t0;
-  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  const easeIn = x => clamp(x) * clamp(x) * clamp(x);
   const cycle = ["navy", "plum", "black"];
   const tick = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const t = now - t0;
     st.V = ease((t - 700 * q) / (1500 * q));
+    // the logo's three bars draw themselves, hold, then stretch away into the glass
+    bars.forEach((b, n) => {
+      const x = (t - n * 90 * q) / (1650 * q);
+      let sy = 0, op = 1;
+      if (calm) { sy = 1; op = x < .4 ? clamp(x / .4) : 1 - clamp((x - .4) / .6); }
+      else if (x < .36) sy = ease(x / .36);
+      else if (x < .54) sy = 1;
+      else { const y = clamp((x - .54) / .46); sy = 1 + 12 * easeIn(y); op = 1 - ease(y); }
+      b.style.transform = `scaleY(${sy})`;
+      b.style.opacity = x <= 0 && !calm ? 1 : op;
+    });
+    menu.style.opacity = ease((t - 3300 * q) / 1200);
     if (!st.paused) st.T += dt * (calm ? .45 : 1);
     if (now - st.lastMove > 3000) {
       const s = now / 1000;
       st.tmx = .5 + .32 * Math.sin(s * .21); st.tmy = .5 + .22 * Math.cos(s * .27);
     }
     const follow = now - st.lastMove > 3000 ? .02 : .08;
+    // the letters bend only under a real pointer, never under the drift on its own
+    const ltT = !calm && now - st.lastMove < 2500 ? 1 : 0;
+    st.lt += (ltT - st.lt) * .06;
     st.mx += (st.tmx - st.mx) * follow; st.my += (st.tmy - st.my) * follow;
     // when nobody is choosing, the glass breathes slowly through the colours
     let target, k;
     if (st.hover) { target = PAL[st.hover]; k = .84; }
-    else if (t > 3200 * q) { target = PAL[cycle[Math.floor((t - 3200 * q) / 5200) % 3]]; k = .24; }
+    else if (t > 5200 * q) { target = PAL[cycle[Math.floor((t - 5200 * q) / 5200) % 3]]; k = .24; }
     else { target = st.hc; k = 0; }
     for (let i = 0; i < 3; i++) st.hc[i] += (target[i] - st.hc[i]) * .05;
     st.hk += (k - st.hk) * .05;
+    let moving = Math.abs(k - st.hk) > .002 || Math.abs(ltT - st.lt) > .003;
+    for (let j = 0; j < 3; j++) {
+      const d = st.door < 0 || st.door === j ? 1 : .3;
+      st.dim[j] += (d - st.dim[j]) * .12;
+      if (Math.abs(d - st.dim[j]) > .003) moving = true;
+    }
     draw();
-    const settling = t < 3400 * q || Math.abs(k - st.hk) > .002;
-    if (st.paused && !settling) { running = false; return; }
+    const opening = t < 7000 * q;
+    const lit = st.tStart >= 0 && st.sheen.some(s => (now - st.tStart) / 1000 - s < 1);
+    if (st.paused && !opening && !moving && !lit) { running = false; return; }
     requestAnimationFrame(tick);
   };
   const start = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
 
-  /* ---------- the entrances ---------- */
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const clamp = x => Math.min(1, Math.max(0, x));
-
-  // one clear sheet over the page, for the entrances that are drawn
-  let sheetObj = null;
-  const sheet = () => {
-    if (sheetObj) return sheetObj;
-    const cv = mk("canvas", "fxc");
-    cv.setAttribute("aria-hidden", "true");
-    document.body.appendChild(cv);
-    const ctx = cv.getContext("2d");
-    const items = new Set();
-    let dpr = 1, on = false;
-    const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
-    };
-    size();
-    addEventListener("resize", size);
-    const loop = now => {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.globalAlpha = 1;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      for (const it of items) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.globalAlpha = 1;
-        if (it(ctx, now) === false) items.delete(it);
-      }
-      if (items.size) requestAnimationFrame(loop);
-      else { on = false; requestAnimationFrame(() => { if (!items.size) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); } }); }
-    };
-    sheetObj = {
-      add(it) { items.add(it); if (!on) { on = true; requestAnimationFrame(loop); } },
-      get dpr() { return dpr; }
-    };
-    return sheetObj;
-  };
-
-  // the line's letters, drawn sharp onto a canvas of their own, exactly where they sit on the page
-  const maskOf = (line, dpr) => {
-    const cis = [...line.querySelectorAll(".ci")];
-    const rs = cis.map(c => c.getBoundingClientRect());
-    const fs = cis.map(c => parseFloat(getComputedStyle(c).fontSize));
-    const F = Math.max(...fs);
-    const x0 = Math.floor(Math.min(...rs.map(r => r.left)) - F * .06);
-    const y0 = Math.floor(Math.min(...rs.map(r => r.top)) - F * .22);
-    const w = Math.ceil(Math.max(...rs.map(r => r.right)) + F * .06 - x0);
-    const h = Math.ceil(Math.max(...rs.map(r => r.bottom)) + F * .3 - y0);
-    const cv = document.createElement("canvas");
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    const c = cv.getContext("2d");
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.fillStyle = "#F7F3EA";
-    c.textBaseline = "alphabetic";
-    let size = 0, asc = 0, desc = 0;
-    cis.forEach((ci, k) => {
-      if (fs[k] !== size) {
-        size = fs[k];
-        c.font = `650 ${size}px "Schibsted Grotesk"`;
-        const m = c.measureText("H");
-        asc = m.fontBoundingBoxAscent; desc = m.fontBoundingBoxDescent;
-      }
-      const r = rs[k];
-      c.fillText(ci.dataset.l, r.left - x0, r.top - y0 + (r.height - (asc + desc)) / 2 + asc);
-    });
-    return { cv, x: x0, y: y0, w, h, F, dpr };
-  };
-
-  // how much of each square of a grid the letters cover
-  const coverage = m => {
-    const W = m.cv.width, H = m.cv.height;
-    const a = m.cv.getContext("2d").getImageData(0, 0, W, H).data;
-    const S = new Uint32Array((W + 1) * (H + 1));
-    for (let y = 0; y < H; y++) {
-      let row = 0;
-      for (let x = 0; x < W; x++) {
-        row += a[(y * W + x) * 4 + 3];
-        S[(y + 1) * (W + 1) + x + 1] = S[y * (W + 1) + x + 1] + row;
-      }
-    }
-    return s => {
-      const sd = s * m.dpr, cols = Math.ceil(W / sd), rows = Math.ceil(H / sd);
-      const v = new Float32Array(cols * rows), area = sd * sd * 255;
-      for (let j = 0; j < rows; j++) {
-        const ya = Math.min(H, Math.round(j * sd)), yb = Math.min(H, Math.round((j + 1) * sd));
-        for (let i = 0; i < cols; i++) {
-          const xa = Math.min(W, Math.round(i * sd)), xb = Math.min(W, Math.round((i + 1) * sd));
-          v[j * cols + i] = (S[yb * (W + 1) + xb] - S[ya * (W + 1) + xb] - S[yb * (W + 1) + xa] + S[ya * (W + 1) + xa]) / area;
-        }
-      }
-      return { cols, rows, v, s };
-    };
-  };
-
-  const FX = {};
-
-  // pixels: the line builds itself out of blocks of light, then sharpens step by step
-  FX.pixels = line => new Promise(done => {
-    const f = sheet(), m = maskOf(line, f.dpr), d = m.dpr, grid = coverage(m);
-    const s0 = Math.max(6, m.F * .12), D = 2000;
-    const g0 = grid(s0);
-    const cells = [];
-    for (let j = 0; j < g0.rows; j++) for (let i = 0; i < g0.cols; i++) {
-      const a = g0.v[j * g0.cols + i];
-      if (a < .04) continue;
-      const X = Math.round((m.x + i * s0) * d), Y = Math.round((m.y + j * s0) * d);
-      cells.push({
-        X, Y, W: Math.round((m.x + (i + 1) * s0) * d) - X, H: Math.round((m.y + (j + 1) * s0) * d) - Y,
-        L: Math.min(3, Math.ceil(a * 3)), t: .6 * Math.random() + .4 * (i / g0.cols)
-      });
-    }
-    // the sharper steps, drawn once and reused
-    const steps = [1, .7, .5, .34, .22, .14, .08, .045].map(k => s0 * k).filter(s => s * d >= 1.2).map(s => {
-      const g = grid(s), c = document.createElement("canvas");
-      c.width = g.cols; c.height = g.rows;
-      const cx = c.getContext("2d"), id = cx.createImageData(g.cols, g.rows), blocky = s * d >= 3;
-      for (let n = 0; n < g.v.length; n++) {
-        let a = Math.min(1, g.v[n]);
-        if (blocky) a = Math.round(a * 4) / 4;
-        id.data[n * 4] = 247; id.data[n * 4 + 1] = 243; id.data[n * 4 + 2] = 234; id.data[n * 4 + 3] = Math.round(a * 255);
-      }
-      cx.putImageData(id, 0, 0);
-      return { c, s, cols: g.cols, rows: g.rows };
-    });
-    const start = performance.now();
-    f.add((ctx, now) => {
-      const p = (now - start) / D;
-      if (p < .42) {
-        // blocks arrive at random, sweeping left to right; each one flashes as it lands
-        const pa = p / .36;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.fillStyle = "#F7F3EA";
-        for (let L = 1; L <= 3; L++) {
-          ctx.globalAlpha = L / 3;
-          ctx.beginPath();
-          for (const c of cells) if (c.L === L && c.t < pa) ctx.rect(c.X, c.Y, c.W, c.H);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        for (const c of cells) if (c.t < pa && c.t > pa - .07) ctx.rect(c.X - 1, c.Y - 1, c.W + 2, c.H + 2);
-        ctx.fill();
-        return true;
-      }
-      if (p < 1) {
-        const k = Math.floor(((p - .42) / .58) * (steps.length + 1));
-        if (k < steps.length) {
-          const s = steps[k];
-          ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(s.c, m.x, m.y, s.cols * s.s, s.rows * s.s);
-          ctx.imageSmoothingEnabled = true;
-          return true;
-        }
-      }
-      // the real letters take over under a short crossfade, so nothing jumps
-      const out = clamp((now - start - D) / 220);
-      ctx.globalAlpha = 1 - out;
-      ctx.drawImage(m.cv, m.x, m.y, m.w, m.h);
-      if (p < 1) return true;
-      line.classList.remove("hold");
-      if (out < 1) return true;
-      done();
-      return false;
-    });
-  });
-
-  // code: every letter runs through other characters, then locks into place with a flash
-  const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=/<>abcdefghkmnpqrstuvwxyz";
-  FX.code = line => new Promise(done => {
-    const cis = [...line.querySelectorAll(".ci")], chs = cis.map(c => c.parentNode);
-    const ws = chs.map(c => c.getBoundingClientRect().width);
-    chs.forEach((c, k) => { c.style.width = ws[k] + "px"; });
-    line.classList.add("dec");
-    cis.forEach(c => c.classList.add("off"));
-    line.classList.remove("hold");
-    const plan = cis.map((c, i) => {
-      const s = i * 30 + Math.random() * 70;
-      return { c, s, e: s + (calm ? 260 : 560 + Math.random() * 360), on: false, end: false, n: -1 };
-    });
-    const begin = performance.now();
-    const step = now => {
-      const t = now - begin;
-      let left = 0;
-      for (const p of plan) {
-        if (p.end) continue;
-        left++;
-        if (t < p.s) continue;
-        if (!p.on) { p.on = true; p.c.classList.remove("off"); if (!calm) p.c.classList.add("scr"); }
-        if (t >= p.e) {
-          p.end = true;
-          p.c.textContent = p.c.dataset.l;
-          p.c.style.opacity = "";
-          p.c.classList.remove("scr");
-          if (!calm) p.c.classList.add("lock");
-          continue;
-        }
-        if (!calm) {
-          const n = Math.floor(t / 55);
-          if (n !== p.n) {
-            p.n = n;
-            p.c.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-            p.c.style.opacity = (.3 + Math.random() * .55).toFixed(2);
-          }
-        }
-      }
-      if (left) { requestAnimationFrame(step); return; }
-      setTimeout(() => {
-        chs.forEach(c => { c.style.width = ""; });
-        cis.forEach(c => c.classList.remove("lock"));
-        line.classList.remove("dec");
-        done();
-      }, 950);
-    };
-    requestAnimationFrame(step);
-  });
-
-  // the name builds itself row by row out of pixels; then the three lines decode beneath it
-  const play = () => Promise.all([
-    ...nameRows.map((row, k) => sleep((1150 + k * 260) * q).then(() => FX.pixels(row))),
-    ...doorLines.map((line, k) => sleep((2750 + k * 200) * q).then(() => FX.code(line)))
-  ].map(run => run.catch(() => {}))).then(() => units.forEach(u => u.classList.remove("hold")));
-
   const go = () => {
+    st.fonts = true;
     fit();
-    // let the browser settle every letter in its place first, so the entrance really plays
-    root.getBoundingClientRect();
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      root.classList.add("go");
-      play().then(() => root.classList.add("landed"));
-    }));
+    paintText();
+    st.tStart = performance.now();
+    root.classList.add("go");
     start();
   };
-  const ready = document.fonts
+  (document.fonts
     ? document.fonts.ready.then(() => document.fonts.load('650 100px "Schibsted Grotesk"')).catch(() => {})
-    : Promise.resolve();
-  ready.then(go);
+    : Promise.resolve()).then(go);
+  start();
 
   /* ---------- pause and play ---------- */
   const btn = document.querySelector(".motion"), label = btn.querySelector(".motion__text");
@@ -791,7 +661,6 @@ void main(){
     show(); start();
   });
   show();
-  links.forEach(a => a.addEventListener("pointerenter", start));
 
   /* ---------- on the way out, the chosen colour fills the screen ---------- */
   const flood = document.querySelector(".flood");
