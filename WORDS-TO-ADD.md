@@ -5,9 +5,8 @@ On the site, each one shows as a dashed box marked "Your words go here",
 or as faded text with a dashed underline.
 
 ## Home page
-- Welcome: two or three sentences on what the Center is and who it is for.
-- Featured claim: one claim, with "What it means" and "How to answer".
-- Latest videos: three videos, each with a title and one line about it.
+Nothing to add. The home page only points the way: your three lines lead to
+History, Claims and Videos, and About and Contact sit at the top.
 
 ## History page
 - Opening paragraph: where the story begins and what readers will understand by the end.
@@ -31,5 +30,5 @@ or as faded text with a dashed underline.
 - Who we are: names, roles and a line about each person.
 - Contact: email address, plus anything else (social media, mailing address).
 
-## Bottom of every page
+## Bottom of every inside page
 - Email address.

@@ -485,10 +485,18 @@ a { color: var(--paper); }
   letter-spacing: -.05em;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .pagehead__title > span { animation: rise 1s var(--ease) both; }
-  .pagehead__title > span:nth-child(2) { animation-delay: .07s; }
-  .pagehead__title > span:nth-child(3) { animation-delay: .14s; }
+/* the title lands word by word as the page opens */
+.pagehead__title > span { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.pagehead__title > span > span {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: land 1.25s var(--ease) both;
+  animation-delay: calc(.12s + var(--n, 0) * .11s);
+}
+@keyframes land { from { opacity: 0; filter: blur(10px); transform: translateY(115%) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pagehead__title > span > span { animation-name: land-calm; animation-duration: .9s; }
+  @keyframes land-calm { from { opacity: 0; } }
 }
 
 .lede { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
@@ -751,21 +759,4 @@ a { color: var(--paper); }
 /* the last band on About sits on navy, so it gets a hairline edge */
 .nextband--history .nextband__bg { border-top: 1px solid var(--hair); }
 
-/* the step number, very large and faint, set into each colour field */
-.panel[data-num]::after,
-.pagehead[data-num]::after {
-  content: attr(data-num);
-  position: absolute;
-  z-index: -1;
-  color: color-mix(in srgb, var(--paper) 7%, transparent);
-  font-weight: 700;
-  line-height: .78;
-  letter-spacing: -.06em;
-  pointer-events: none;
-}
-.panel[data-num]::after { top: clamp(1.25rem, 2.6vw, 2.5rem); right: -.05em; font-size: clamp(11rem, 21vw, 22rem); }
-.pagehead[data-num]::after { right: calc(var(--gutter) - .06em); bottom: -.08em; font-size: clamp(16rem, 42vw, 44rem); }
-@media (max-width: 55.99rem) { .panel[data-num]::after { top: auto; bottom: -.06em; font-size: 13rem; } }
-@media (prefers-reduced-motion: no-preference) {
-  .panel[data-num]::after, .pagehead[data-num]::after { animation: rise 1.2s .3s var(--ease) both; }
-}
+
