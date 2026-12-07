@@ -1,7 +1,7 @@
 /* Center for Understanding Antizionism
    VOICE   serious, assured, modern institution
    IDEA    a triptych: each step of the promise owns one colour of the palette
-           History = Deep Navy, Claims = Plum, Answers = Steady Teal, About = Slate
+           History = Deep Navy, Claims = Plum, Answers = Black, About = Slate
    TYPE    Schibsted Grotesk only; very large stacked titles against small, exact labels
    GROUND  colour fields, never cream; Paper is the lettering */
 
@@ -28,6 +28,7 @@
   --navy: #14284B;
   --plum: #6B3F69;
   --teal: #2F7F86;
+  --black: #0A0C10;
   --slate: #4A5668;
   --paper: #F7F3EA;
 
@@ -139,7 +140,7 @@ a { color: var(--paper); }
 .mark i { display: block; width: 6px; height: 22px; border-radius: 1px; }
 .mark i:nth-child(1) { background: var(--paper); }
 .mark i:nth-child(2) { background: var(--plum); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper) 18%, transparent); }
-.mark i:nth-child(3) { background: var(--teal); }
+.mark i:nth-child(3) { background: var(--slate); }
 
 .nav ul {
   display: flex;
@@ -210,8 +211,9 @@ a { color: var(--paper); }
   min-height: 3.4rem;
   padding: .85rem 1.6rem;
   border-radius: 999px;
-  background: var(--teal);
+  background: var(--black);
   color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--hair);
   font-size: var(--fs-label);
   font-weight: 700;
   line-height: 1.2;
@@ -294,7 +296,7 @@ a { color: var(--paper); }
 .panel__bg { position: absolute; inset: 0; z-index: -1; background: var(--c); }
 .panel--history { --c: var(--navy); }
 .panel--claims  { --c: var(--plum); }
-.panel--answers { --c: var(--teal); }
+.panel--answers { --c: var(--black); }
 .panel--history .panel__bg { view-transition-name: field-history; border-right: 1px solid var(--hair); }
 .panel--claims  .panel__bg { view-transition-name: field-claims; }
 .panel--answers .panel__bg { view-transition-name: field-answers; }
@@ -442,13 +444,13 @@ a { color: var(--paper); }
 }
 .video__title {
   margin-top: 1.2rem;
-  color: var(--teal);
+  color: var(--paper);
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -.015em;
 }
-.video__title .ghost { color: var(--teal); text-decoration-color: color-mix(in srgb, var(--teal) 70%, transparent); }
+.video__title .ghost { color: var(--paper); text-decoration-color: color-mix(in srgb, var(--paper) 50%, transparent); }
 .video__caption { margin-top: .45rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 
 /* ---------- Inner pages: the colour field heading ---------- */
@@ -464,7 +466,7 @@ a { color: var(--paper); }
 .pagehead__bg { position: absolute; inset: 0; z-index: -1; background: var(--c); }
 .pagehead--history { --c: var(--navy); }
 .pagehead--claims  { --c: var(--plum); }
-.pagehead--answers { --c: var(--teal); }
+.pagehead--answers { --c: var(--black); }
 .pagehead--about   { --c: var(--slate); }
 .pagehead--history .pagehead__bg { view-transition-name: field-history; border-bottom: 1px solid var(--hair); }
 .pagehead--claims  .pagehead__bg { view-transition-name: field-claims; }
@@ -517,7 +519,7 @@ a { color: var(--paper); }
   bottom: 0;
   left: calc(clamp(9rem, 22%, 19rem) + clamp(1.5rem, 3vw, 3rem));
   width: 1.5px;
-  background: var(--teal);
+  background: color-mix(in srgb, var(--paper) 45%, transparent);
   transform-origin: top;
 }
 .step {
@@ -550,7 +552,7 @@ a { color: var(--paper); }
   height: 13px;
   border-radius: 50%;
   background: var(--navy);
-  box-shadow: inset 0 0 0 2px var(--teal);
+  box-shadow: inset 0 0 0 2px var(--paper);
 }
 .step__body h2 {
   font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
@@ -654,7 +656,7 @@ a { color: var(--paper); }
 }
 .nextband__bg { position: absolute; inset: 0; z-index: -1; background: var(--c); }
 .nextband--claims  { --c: var(--plum); }
-.nextband--answers { --c: var(--teal); }
+.nextband--answers { --c: var(--black); }
 .nextband--about   { --c: var(--slate); }
 .nextband--history { --c: var(--navy); }
 .nextband__inner {
@@ -701,7 +703,7 @@ a { color: var(--paper); }
 .tristripe { display: grid; grid-template-columns: repeat(3, 1fr); height: 6px; }
 .tristripe i:nth-child(1) { background: var(--paper); }
 .tristripe i:nth-child(2) { background: var(--plum); }
-.tristripe i:nth-child(3) { background: var(--teal); }
+.tristripe i:nth-child(3) { background: var(--slate); }
 
 .footer-main {
   display: grid;

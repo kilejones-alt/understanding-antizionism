@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Center for Understanding Antizionism</title>
 <meta name="description" content="Know the history. Spot the claims. Answer with confidence.">
-<meta name="theme-color" content="#0B1830">
+<meta name="theme-color" content="#04060A">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,8 +22,11 @@
    IDEA: reeded glass. The logo's three bars multiply into a sheet of ribbed glass,
    and the Center's colours move behind it.
    PICTURE: the glass itself, full screen, bending around the cursor.
-   COLOUR and TYPE: navy, plum and teal as light behind glass; paper only for lettering. Schibsted Grotesk.
-   LAYOUT: one screen. The promise is the menu: each line lands, then leads to its part of the site. */
+   COLOUR and TYPE: navy and plum as light moving through near-black glass; paper only for lettering.
+   Schibsted Grotesk.
+   LAYOUT: one screen and one block of type. Each line of the promise is sized to run exactly
+   edge to edge, with real air between the lines, and each line is the way into its part of the site.
+   Nothing else but two links. */
 
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -36,12 +39,12 @@
 :root {
   --navy: #14284B;
   --plum: #6B3F69;
-  --teal: #2F7F86;
+  --black: #0A0C10;
   --slate: #4A5668;
   --paper: #F7F3EA;
-  --deep: #0B1830;
+  --deep: #04060A;
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --edge: clamp(.9rem, 2.6vw, 2.75rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
 * { min-width: 0; }
@@ -65,16 +68,16 @@ a { color: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  opacity: .07;
+  opacity: .06;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.1 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 240px;
 }
 .nogl .glass {
   background:
-    radial-gradient(60% 70% at 22% 30%, color-mix(in srgb, var(--plum) 75%, transparent), transparent 70%),
-    radial-gradient(55% 65% at 80% 75%, color-mix(in srgb, var(--teal) 70%, transparent), transparent 70%),
-    var(--navy);
+    radial-gradient(60% 70% at 22% 30%, color-mix(in srgb, var(--plum) 60%, transparent), transparent 70%),
+    radial-gradient(55% 65% at 80% 75%, color-mix(in srgb, var(--navy) 90%, transparent), transparent 70%),
+    var(--deep);
   background-size: 140% 140%;
   animation: drift 24s ease-in-out infinite alternate;
 }
@@ -83,7 +86,7 @@ a { color: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(255,255,255,0) 2px 34px, rgba(0,0,0,.16) 44px);
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, rgba(255,255,255,0) 2px 34px, rgba(0,0,0,.22) 44px);
 }
 @keyframes drift { to { background-position: 100% 60%; } }
 
@@ -92,7 +95,7 @@ a { color: inherit; }
 .boot span { display: flex; gap: 8px; }
 .boot i { display: block; width: 7px; height: 76px; border-radius: 2px; background: var(--paper); transform: scaleY(0); }
 .boot i:nth-child(2) { background: #9a6a97; }
-.boot i:nth-child(3) { background: #4fa3aa; }
+.boot i:nth-child(3) { background: #7D8798; }
 .go .boot i { animation: boot calc(var(--q) * 1650ms) var(--ease) both; animation-delay: calc(var(--q) * var(--n) * 90ms); }
 @keyframes boot {
   0%   { transform: scaleY(0); opacity: 1; }
@@ -101,34 +104,29 @@ a { color: inherit; }
   100% { transform: scaleY(13); opacity: 0; }
 }
 
-/* ---------- page frame ---------- */
+/* ---------- page frame: nothing but the type, and two quiet links ---------- */
 .home {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  align-content: center;
   min-height: 100svh;
-  padding-inline: var(--gutter);
+  padding: clamp(4.5rem, 12vh, 8rem) var(--edge);
 }
-.bar {
+.menu {
+  position: absolute;
+  top: 0;
+  right: var(--edge);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .5rem 2rem;
-  min-height: 5.5rem;
-  padding-block: 1rem;
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  margin: 0;
+  padding: clamp(1rem, 2.2vw, 1.9rem) 0 0;
+  list-style: none;
   opacity: 0;
-  transform: translate3d(0, -.75rem, 0);
-  transition: opacity 1s var(--ease) calc(var(--q) * 2150ms), transform 1.2s var(--ease) calc(var(--q) * 2150ms);
+  transition: opacity 1.2s var(--ease) calc(var(--q) * 2300ms);
 }
-.brand { display: inline-flex; align-items: center; gap: .8rem; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
-.mark { display: inline-flex; gap: 3px; }
-.mark i { display: block; width: 5px; height: 20px; border-radius: 1px; background: var(--paper); }
-.mark i:nth-child(2) { background: #9a6a97; }
-.mark i:nth-child(3) { background: #4fa3aa; }
-.menu { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
-.menu a, .side a {
+.go .menu { opacity: 1; }
+.menu a {
   position: relative;
   display: inline-block;
   padding-block: .55rem;
@@ -147,92 +145,90 @@ a { color: inherit; }
 }
 .menu a:hover::after, .menu a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 
-.stage { display: grid; align-content: center; padding-block: clamp(2rem, 6vh, 5rem); }
-
-/* ---------- the promise, which is also the way in ---------- */
-.doors { display: grid; justify-items: start; gap: clamp(.35rem, 1.4vh, 1.2rem); }
-.door {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(.9rem, 1.6vw, 1.75rem);
-  text-decoration: none;
-  transition: opacity .7s var(--ease);
-}
+/* ---------- the promise: one block of type, every line running edge to edge ---------- */
+.doors { display: grid; justify-items: center; gap: clamp(1.25rem, 5.2vh, 3.4rem); }
+.door { position: relative; display: block; max-width: 100%; text-decoration: none; transition: opacity .7s var(--ease); }
 .door__line {
-  font-size: clamp(3rem, .55rem + 6.6vw, 10.25rem);
-  font-weight: 620;
-  line-height: .96;
-  letter-spacing: -.045em;
-  text-shadow: 0 .04em .5em rgb(11 24 48 / .32);
-}
-.wd { display: inline-block; white-space: nowrap; }
-.ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
-.ci {
-  position: relative;
-  display: inline-block;
-  opacity: 0;
-  filter: blur(10px);
-  transform: translate3d(0, 128%, 0) rotate(5deg);
-  transform-origin: 0 100%;
-  transition: transform 1.25s var(--ease) var(--d), opacity .6s linear var(--d), filter 1.1s var(--ease) var(--d);
-}
-.ci::after { content: attr(data-l); position: absolute; left: 0; top: 140%; }
-.go .ci { opacity: 1; filter: blur(0); transform: none; }
-.landed .ci { transition: transform .8s var(--ease) calc(var(--i) * 13ms); }
-.landed .door:hover .ci, .landed .door:focus-visible .ci { transform: translate3d(0, -140%, 0); }
-
-.door__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: .75rem;
-  margin-top: clamp(.55rem, 1.2vw, 1.55rem);
-  font-size: 1.0625rem;
+  display: block;
+  width: max-content;
+  font-size: 8.4vw;
   font-weight: 650;
+  line-height: .86;
+  letter-spacing: -.05em;
   white-space: nowrap;
-  opacity: 0;
-  transform: translate3d(-.75rem, 0, 0);
-  transition: opacity .9s var(--ease) calc(var(--q) * (2050ms + var(--k) * 110ms)), transform 1.1s var(--ease) calc(var(--q) * (2050ms + var(--k) * 110ms));
+  text-shadow: 0 .03em .4em rgb(0 0 0 / .35);
 }
-.door__tag i { display: block; width: 1.5rem; height: 1.5px; background: currentColor; transition: width .8s var(--ease); }
-.go .door__tag { opacity: 1; transform: none; }
-.door:hover .door__tag i, .door:focus-visible .door__tag i { width: 4.5rem; }
+.row { display: inline; }
+.wd { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
+.ci { position: relative; display: inline-block; transform-origin: 0 100%; }
+.ci::after { content: attr(data-l); position: absolute; left: 0; top: 150%; }
+.hold { visibility: hidden; }
+.landed .ci { transition: transform .8s var(--ease) calc(var(--i) * 13ms); }
+.landed .door:hover .ci, .landed .door:focus-visible .ci { transform: translate3d(0, -150%, 0); }
 .doors:has(.door:hover) .door:not(:hover),
 .doors:has(.door:focus-visible) .door:not(:focus-visible) { opacity: .3; }
 
-.foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  flex-wrap: wrap;
-  padding-block: 1rem 1.5rem;
-  opacity: 0;
-  transition: opacity 1s var(--ease) calc(var(--q) * 2450ms);
+/* phones: each line breaks in two, and every row still runs edge to edge */
+@media (max-width: 40rem) {
+  .row { display: block; width: max-content; }
+  .doors { gap: clamp(1.6rem, 4.6vh, 2.6rem); }
 }
-.go .bar, .go .foot { opacity: 1; transform: none; }
+
+/* ---------- the entrances ---------- */
+/* a clear sheet over the page for the entrances that are drawn: pixels and dust */
+.fxc { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+/* code: each letter cycles through other characters until it locks */
+.dec .ch { overflow: visible; }
+.dec .ci::after { visibility: hidden; }
+.ci.off { opacity: 0; }
+.ci.scr { color: #A9B0C0; text-shadow: none; }
+.ci.lock { animation: lock .9s var(--ease); }
+@keyframes lock { from { color: #fff; text-shadow: 0 0 .2em rgb(255 255 255 / .85), 0 0 .6em rgb(170 120 170 / .7); } }
+/* scan: a beam of light passes; it draws the outline, and the letters fill in behind it */
+.ghost, .strip { position: absolute; left: 0; top: 0; pointer-events: none; }
+.ghost { color: transparent; -webkit-text-stroke: max(1px, .009em) rgb(247 243 234 / .8); text-shadow: none; }
+.ghost .ci::after, .strip .ci::after { display: none; }
+.scanbox { position: absolute; left: 0; right: 0; top: -16%; bottom: -24%; overflow: hidden; pointer-events: none; }
+.scanbox i {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 8px 1px rgb(255 255 255 / .7), 0 0 34px 6px rgb(170 120 175 / .35);
+}
+.scanbox i::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 100%;
+  width: 16vw;
+  background: linear-gradient(90deg, rgb(247 243 234 / 0), rgb(247 243 234 / .09));
+  -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+}
+/* glass: the line arrives through the ribs of the glass, one rib at a time */
+.strip > .door__line { position: absolute; left: 0; top: 0; will-change: transform, filter, opacity; }
+
+/* only appears for someone moving through the page with the keyboard */
 .motion {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
+  position: fixed;
+  left: var(--edge);
+  bottom: 1rem;
+  z-index: 4;
   min-height: 44px;
-  padding: 0;
+  padding: 0 1rem;
   border: 0;
-  background: none;
-  color: color-mix(in srgb, var(--paper) 72%, transparent);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--black);
   font: inherit;
   font-size: .9375rem;
-  font-weight: 600;
-  cursor: pointer;
+  font-weight: 650;
+  opacity: 0;
+  pointer-events: none;
 }
-.motion:hover { color: var(--paper); }
-.motion__icon { position: relative; width: 10px; height: 12px; }
-.motion__icon::before, .motion__icon::after { content: ""; position: absolute; top: 0; width: 3px; height: 12px; border-radius: 1px; background: currentColor; }
-.motion__icon::before { left: 0; }
-.motion__icon::after { right: 0; }
-.motion[aria-pressed="true"] .motion__icon::before { width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
-.motion[aria-pressed="true"] .motion__icon::after { display: none; }
-.side { color: color-mix(in srgb, var(--paper) 72%, transparent); font-size: .9375rem; }
-.side a:hover { color: var(--paper); }
+.motion:focus-visible { opacity: 1; pointer-events: auto; }
 
 /* ---------- colour that fills the screen on the way out ---------- */
 .flood {
@@ -246,20 +242,10 @@ a { color: inherit; }
 }
 .flood.on { clip-path: circle(150vmax at var(--fx, 50%) var(--fy, 50%)); }
 
-/* phones: each line stacks above its name */
-@media (max-width: 47.99rem) {
-  .bar { min-height: 4.5rem; }
-  .brand { font-size: .9375rem; }
-  .door { flex-direction: column; gap: .35rem; }
-  .door__line { font-size: clamp(2.6rem, 12.4vw, 5rem); line-height: 1; }
-  .door__tag { margin-top: 0; }
-  .doors { gap: clamp(1rem, 3vh, 1.75rem); }
-}
-
 /* for people who ask their device for less motion: the same sequence, without travel */
-.calm .ci { transform: none; filter: none; transition: opacity 1s ease var(--d); }
+.calm .door .ci { transform: none !important; }
 .calm .ci::after { display: none; }
-.calm .door__tag, .calm .bar { transform: none; }
+.calm .dec .ci { transition: opacity .6s ease; }
 .calm .boot i { animation-name: boot-calm; }
 @keyframes boot-calm { 0% { transform: scaleY(1); opacity: 0; } 40% { opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 .calm .flood { clip-path: none; opacity: 0; transition: opacity .35s ease; }
@@ -271,38 +257,29 @@ a { color: inherit; }
 <div class="boot" aria-hidden="true"><span><i style="--n: 0"></i><i style="--n: 1"></i><i style="--n: 2"></i></span></div>
 
 <div class="home">
-  <header class="bar">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Center for Understanding Antizionism</a>
-    <nav aria-label="Main">
-      <ul class="menu">
-        <li><a href="about.html" data-c="slate">About</a></li>
-        <li><a href="about.html#contact" data-c="slate">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="about.html" data-c="slate">About</a></li>
+      <li><a href="about.html#contact" data-c="slate">Contact</a></li>
+    </ul>
+  </nav>
 
-  <main class="stage" id="main">
+  <main id="main">
     <h1 class="sr">Center for Understanding Antizionism</h1>
     <nav class="doors" aria-label="Where to begin">
-      <a class="door" href="history.html" data-c="navy" aria-label="Know the history. Go to History" style="--k: 0">
-        <span class="door__line" data-split aria-hidden="true">Know the history.</span>
-        <span class="door__tag" aria-hidden="true">History<i></i></span>
+      <a class="door" href="history.html" data-c="navy" aria-label="Know the history. Go to History">
+        <span class="door__line" data-split aria-hidden="true">Know the|history.</span>
       </a>
-      <a class="door" href="claims.html" data-c="plum" aria-label="Spot the claims. Go to Claims" style="--k: 1">
-        <span class="door__line" data-split aria-hidden="true">Spot the claims.</span>
-        <span class="door__tag" aria-hidden="true">Claims<i></i></span>
+      <a class="door" href="claims.html" data-c="plum" aria-label="Spot the claims. Go to Claims">
+        <span class="door__line" data-split aria-hidden="true">Spot the|claims.</span>
       </a>
-      <a class="door" href="videos.html" data-c="teal" aria-label="Answer with confidence. Go to Videos" style="--k: 2">
-        <span class="door__line" data-split aria-hidden="true">Answer with confidence.</span>
-        <span class="door__tag" aria-hidden="true">Videos<i></i></span>
+      <a class="door" href="videos.html" data-c="black" aria-label="Answer with confidence. Go to Videos">
+        <span class="door__line" data-split aria-hidden="true">Answer with|confidence.</span>
       </a>
     </nav>
   </main>
 
-  <footer class="foot">
-    <button class="motion" type="button" aria-pressed="false"><span class="motion__icon" aria-hidden="true"></span><span class="motion__text">Pause motion</span></button>
-    <p class="side">&copy; 2026 Center for Understanding Antizionism</p>
-  </footer>
+  <button class="motion" type="button" aria-pressed="false"><span class="motion__text">Pause motion</span></button>
 </div>
 
 <div class="flood" aria-hidden="true"></div>
@@ -315,42 +292,73 @@ a { color: inherit; }
   const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
   const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
+  // the entrance the three lines make; the address can name one: #pixels, #code, #scan, #dust or #glass
+  const NAMES = ["pixels", "code", "scan", "dust", "glass"];
+  const asked = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const entrance = NAMES.includes(asked) ? asked : "pixels";
+  addEventListener("hashchange", () => location.reload());
+
   // a second visit in the same sitting gets a quicker version of the opening
-  const q = store("cua-seen") ? .5 : 1;
+  const q = NAMES.includes(asked) ? 1 : (store("cua-seen") ? .5 : 1);
   store("cua-seen", "1");
   root.style.setProperty("--q", q);
 
   const PAL = {
-    navy: [.078, .157, .294], plum: [.42, .247, .412], teal: [.184, .498, .525], slate: [.29, .337, .408]
+    navy: [.078, .157, .294], plum: [.42, .247, .412], black: [.03, .035, .047], slate: [.29, .337, .408]
   };
-  const HEX = { navy: "#14284B", plum: "#6B3F69", teal: "#2F7F86", slate: "#4A5668" };
+  const HEX = { navy: "#14284B", plum: "#6B3F69", black: "#0A0C10", slate: "#4A5668" };
 
-  /* ---------- split each line into letters ---------- */
-  document.querySelectorAll("[data-split]").forEach((el, li) => {
-    const base = (1150 + li * 220) * q;
-    const words = el.textContent.trim().split(/\s+/);
+  /* ---------- split each line into rows, words and letters ---------- */
+  const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
+  const lines = [...document.querySelectorAll("[data-split]")];
+  lines.forEach(el => {
+    const rows = el.textContent.trim().split("|");
     el.textContent = "";
     let i = 0;
-    words.forEach((w, wi) => {
-      const wd = document.createElement("span");
-      wd.className = "wd";
-      for (const c of w) {
-        const ch = document.createElement("span"), ci = document.createElement("span");
-        ch.className = "ch"; ci.className = "ci";
-        ci.textContent = c; ci.dataset.l = c;
-        ci.style.setProperty("--d", Math.round(base + i * 21 * q) + "ms");
-        ci.style.setProperty("--i", i);
-        ch.appendChild(ci); wd.appendChild(ch); i++;
-      }
-      el.appendChild(wd);
-      if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
+    rows.forEach((r, ri) => {
+      const row = mk("span", "row");
+      const words = r.trim().split(/\s+/);
+      words.forEach((w, wi) => {
+        const wd = mk("span", "wd");
+        for (const c of w) {
+          const ch = mk("span", "ch"), ci = mk("span", "ci");
+          ci.textContent = c; ci.dataset.l = c;
+          ci.style.setProperty("--i", i);
+          ch.appendChild(ci); wd.appendChild(ch); i++;
+        }
+        row.appendChild(wd);
+        if (wi < words.length - 1) row.appendChild(document.createTextNode(" "));
+      });
+      el.appendChild(row);
+      if (ri < rows.length - 1) el.appendChild(document.createTextNode(" "));
     });
+    el.classList.add("hold");
   });
+  // whatever happens, the words are never left hidden
+  setTimeout(() => lines.forEach(l => l.classList.remove("hold")), 9000);
+
+  /* ---------- size every line so it runs exactly from edge to edge ---------- */
+  const doorsEl = document.querySelector(".doors");
+  const narrow = matchMedia("(max-width: 40rem)");
+  const fit = () => {
+    const avail = doorsEl.clientWidth;
+    const all = [...document.querySelectorAll(".door__line, .row")];
+    all.forEach(el => { el.style.fontSize = ""; });
+    const targets = narrow.matches ? [...document.querySelectorAll(".doors .row")] : lines;
+    targets.forEach(el => { el.style.fontSize = "100px"; });
+    const sizes = targets.map(el => 100 * avail / el.getBoundingClientRect().width);
+    targets.forEach((el, k) => { el.style.fontSize = sizes[k] + "px"; });
+    // on a very wide, short screen, scale the whole block down so it still fits the height
+    const room = innerHeight * (narrow.matches ? .78 : .74), h = doorsEl.getBoundingClientRect().height;
+    if (h > room) targets.forEach((el, k) => { el.style.fontSize = (sizes[k] * room / h) + "px"; });
+  };
+  fit();
+  addEventListener("resize", fit);
 
   /* ---------- the glass ---------- */
   const st = {
     mx: .64, my: .44, tmx: .64, tmy: .44, lastMove: -1e9,
-    hc: PAL.navy.slice(), thc: PAL.navy.slice(), hk: 0, thk: 0, hover: null,
+    hc: PAL.navy.slice(), hk: 0, hover: null,
     V: 0, T: 18, paused: keep("cua-motion") === "off"
   };
   const canvas = document.getElementById("glass");
@@ -362,11 +370,11 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
 return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
 float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}`;
-  // the colours moving behind the glass, drawn small
+  // the colours moving behind the glass, drawn small: navy and plum light in near-black
   const FIELD = `precision highp float;
 uniform vec2 R;uniform float T;uniform vec2 M;uniform vec3 HC;uniform float HK;
-const vec3 DEEP=vec3(.043,.094,.188);const vec3 NAVY=vec3(.078,.157,.294);
-const vec3 PLUM=vec3(.420,.247,.412);const vec3 TEAL=vec3(.184,.498,.525);
+const vec3 DEEP=vec3(.01,.013,.02);const vec3 NAVY=vec3(.078,.157,.294);
+const vec3 PLUM=vec3(.420,.247,.412);const vec3 INK=vec3(.004,.005,.008);
 ${NOISE}
 void main(){
  vec2 uv=gl_FragCoord.xy/R;float k=R.x/R.y;vec2 p=vec2(uv.x*k,uv.y);vec2 m=vec2(M.x*k,M.y);
@@ -375,25 +383,25 @@ void main(){
  vec2 q=vec2(fbm(p*1.2+vec2(0.,t)),fbm(p*1.2+vec2(5.2,-t)));
  vec2 r=vec2(fbm(p+2.6*q+vec2(1.7,9.2)+t*.8),fbm(p+2.6*q+vec2(8.3,2.8)-t*.6));
  float f=fbm(p*1.1+2.4*r);
- vec3 c=mix(DEEP,NAVY,smoothstep(.15,.65,f));
- c=mix(c,PLUM,smoothstep(.42,.86,r.x)*.95);
- c=mix(c,TEAL,smoothstep(.42,.8,q.y)*smoothstep(.22,.72,f)*.95);
- c+=.1*smoothstep(.55,1.,f*r.y);
- c*=.78+.46*f;
+ vec3 c=mix(DEEP,NAVY,smoothstep(.28,.74,f)*.9);
+ c=mix(c,PLUM,smoothstep(.5,.9,r.x)*.85);
+ c=mix(c,INK,smoothstep(.34,.7,q.y)*.92);
+ c+=.06*smoothstep(.6,1.,f*r.y);
+ c*=.64+.5*f;
  vec2 l1=vec2(k*(.5+.38*sin(T*.07)),.55+.3*sin(T*.05+1.3));
  vec2 l2=vec2(k*(.5+.42*cos(T*.06+2.)),.45+.32*cos(T*.083));
- c+=vec3(.26,.66,.7)*.26*exp(-pow(distance(p,l1)*3.,2.));
- c+=vec3(.66,.38,.64)*.24*exp(-pow(distance(p,l2)*3.4,2.));
+ c+=vec3(.2,.32,.62)*.17*exp(-pow(distance(p,l1)*3.,2.));
+ c+=vec3(.62,.34,.6)*.17*exp(-pow(distance(p,l2)*3.4,2.));
  float sw=mod(T*.06,1.7)-.35;
- c+=vec3(.9,.93,.96)*.17*exp(-pow((uv.x+uv.y*.35-sw*1.4)*6.,2.));
+ c+=vec3(.9,.93,.96)*.11*exp(-pow((uv.x+uv.y*.35-sw*1.4)*6.,2.));
  float l=dot(c,vec3(.299,.587,.114));
- vec3 tint=mix(HC*.4,HC*1.4+.03,smoothstep(.03,.42,l));
+ vec3 tint=mix(HC*.22,HC*1.4+.03,smoothstep(.03,.42,l));
  c=mix(c,tint,HK);
  gl_FragColor=vec4(c,1.);}`;
   // the ribbed glass in front, drawn sharp
   const GLASS = `precision highp float;
 uniform sampler2D S;uniform vec2 R;uniform vec2 M;uniform float N;uniform float B;uniform float V;uniform float L;
-const vec3 DEEP=vec3(.043,.094,.188);
+const vec3 DEEP=vec3(.01,.013,.02);
 void main(){
  vec2 uv=gl_FragCoord.xy/R;float k=R.x/R.y;
  float lx=fract(uv.x*N);float s=lx*2.-1.;
@@ -403,10 +411,10 @@ void main(){
  float ca=.0024*g;
  vec3 c=vec3(texture2D(S,su+vec2(ca,0.)).r,texture2D(S,su).g,texture2D(S,su-vec2(ca,0.)).b);
  c*=.84+.22*sqrt(max(0.,1.-s*s));
- c+=vec3(.85,.92,1.)*pow(max(0.,1.-lx),30.)*.12;
- c*=1.-pow(lx,12.)*.3;
- c+=vec3(.05,.07,.09)*near;
- c*=mix(.58,1.,smoothstep(1.25,.3,length((uv-vec2(.5,.52))*vec2(1.,.9))));
+ c+=vec3(.85,.92,1.)*pow(max(0.,1.-lx),30.)*.1;
+ c*=1.-pow(lx,12.)*.34;
+ c+=vec3(.04,.05,.07)*near;
+ c*=mix(.5,1.,smoothstep(1.25,.3,length((uv-vec2(.5,.52))*vec2(1.,.9))));
  float e=abs(uv.x-.5),w=V*.62;
  c+=vec3(.8,.85,.9)*exp(-pow((e-w)*R.x/2.5,2.))*(1.-V)*.9;
  c=mix(DEEP,c,1.-smoothstep(w-.04,w+.004,e));
@@ -450,7 +458,7 @@ void main(){
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w1, h1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-      reeds = cw / (cw < 768 ? 30 : 44);
+      reeds = cw / reedWidth();
       if (!running) draw();
     };
     const quad = P => {
@@ -488,6 +496,8 @@ void main(){
   } catch (err) {
     root.classList.add("nogl");
   }
+  // one rib of the glass is this many pixels wide
+  function reedWidth() { return (canvas.clientWidth || innerWidth) < 768 ? 30 : 44; }
 
   /* ---------- the cursor bends the glass; with no cursor, the bend drifts on its own ---------- */
   addEventListener("pointermove", e => {
@@ -504,11 +514,11 @@ void main(){
     a.addEventListener("pointerleave", off); a.addEventListener("blur", off);
   });
 
-  /* ---------- the opening sequence and the steady motion after it ---------- */
+  /* ---------- the steady motion of the glass ---------- */
   const t0 = performance.now();
   let last = t0;
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
-  const cycle = ["navy", "plum", "teal"];
+  const cycle = ["navy", "plum", "black"];
   const tick = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const t = now - t0;
@@ -520,10 +530,10 @@ void main(){
     }
     const follow = now - st.lastMove > 3000 ? .02 : .08;
     st.mx += (st.tmx - st.mx) * follow; st.my += (st.tmy - st.my) * follow;
-    // when nobody is choosing, the glass breathes slowly through the three colours
+    // when nobody is choosing, the glass breathes slowly through the colours
     let target, k;
     if (st.hover) { target = PAL[st.hover]; k = .84; }
-    else if (t > 3200 * q) { target = PAL[cycle[Math.floor((t - 3200 * q) / 5200) % 3]]; k = .34; }
+    else if (t > 3200 * q) { target = PAL[cycle[Math.floor((t - 3200 * q) / 5200) % 3]]; k = .24; }
     else { target = st.hc; k = 0; }
     for (let i = 0; i < 3; i++) st.hc[i] += (target[i] - st.hc[i]) * .05;
     st.hk += (k - st.hk) * .05;
@@ -534,14 +544,354 @@ void main(){
   };
   const start = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
 
+  /* ---------- the entrances ---------- */
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const clamp = x => Math.min(1, Math.max(0, x));
+
+  // one clear sheet over the page, for the entrances that are drawn
+  let sheetObj = null;
+  const sheet = () => {
+    if (sheetObj) return sheetObj;
+    const cv = mk("canvas", "fxc");
+    cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    const ctx = cv.getContext("2d");
+    const items = new Set();
+    let dpr = 1, on = false;
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    };
+    size();
+    addEventListener("resize", size);
+    const loop = now => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (const it of items) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalAlpha = 1;
+        if (it(ctx, now) === false) items.delete(it);
+      }
+      if (items.size) requestAnimationFrame(loop);
+      else { on = false; requestAnimationFrame(() => { if (!items.size) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); } }); }
+    };
+    sheetObj = {
+      add(it) { items.add(it); if (!on) { on = true; requestAnimationFrame(loop); } },
+      get dpr() { return dpr; }
+    };
+    return sheetObj;
+  };
+
+  // the line's letters, drawn sharp onto a canvas of their own, exactly where they sit on the page
+  const maskOf = (line, dpr) => {
+    const cis = [...line.querySelectorAll(".ci")];
+    const rs = cis.map(c => c.getBoundingClientRect());
+    const fs = cis.map(c => parseFloat(getComputedStyle(c).fontSize));
+    const F = Math.max(...fs);
+    const x0 = Math.floor(Math.min(...rs.map(r => r.left)) - F * .06);
+    const y0 = Math.floor(Math.min(...rs.map(r => r.top)) - F * .22);
+    const w = Math.ceil(Math.max(...rs.map(r => r.right)) + F * .06 - x0);
+    const h = Math.ceil(Math.max(...rs.map(r => r.bottom)) + F * .3 - y0);
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const c = cv.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = "#F7F3EA";
+    c.textBaseline = "alphabetic";
+    let size = 0, asc = 0, desc = 0;
+    cis.forEach((ci, k) => {
+      if (fs[k] !== size) {
+        size = fs[k];
+        c.font = `650 ${size}px "Schibsted Grotesk"`;
+        const m = c.measureText("H");
+        asc = m.fontBoundingBoxAscent; desc = m.fontBoundingBoxDescent;
+      }
+      const r = rs[k];
+      c.fillText(ci.dataset.l, r.left - x0, r.top - y0 + (r.height - (asc + desc)) / 2 + asc);
+    });
+    return { cv, x: x0, y: y0, w, h, F, dpr };
+  };
+
+  // how much of each square of a grid the letters cover
+  const coverage = m => {
+    const W = m.cv.width, H = m.cv.height;
+    const a = m.cv.getContext("2d").getImageData(0, 0, W, H).data;
+    const S = new Uint32Array((W + 1) * (H + 1));
+    for (let y = 0; y < H; y++) {
+      let row = 0;
+      for (let x = 0; x < W; x++) {
+        row += a[(y * W + x) * 4 + 3];
+        S[(y + 1) * (W + 1) + x + 1] = S[y * (W + 1) + x + 1] + row;
+      }
+    }
+    return s => {
+      const sd = s * m.dpr, cols = Math.ceil(W / sd), rows = Math.ceil(H / sd);
+      const v = new Float32Array(cols * rows), area = sd * sd * 255;
+      for (let j = 0; j < rows; j++) {
+        const ya = Math.min(H, Math.round(j * sd)), yb = Math.min(H, Math.round((j + 1) * sd));
+        for (let i = 0; i < cols; i++) {
+          const xa = Math.min(W, Math.round(i * sd)), xb = Math.min(W, Math.round((i + 1) * sd));
+          v[j * cols + i] = (S[yb * (W + 1) + xb] - S[ya * (W + 1) + xb] - S[yb * (W + 1) + xa] + S[ya * (W + 1) + xa]) / area;
+        }
+      }
+      return { cols, rows, v, s };
+    };
+  };
+
+  const FX = {};
+
+  // pixels: the line builds itself out of blocks of light, then sharpens step by step
+  FX.pixels = line => new Promise(done => {
+    const f = sheet(), m = maskOf(line, f.dpr), d = m.dpr, grid = coverage(m);
+    const s0 = Math.max(6, m.F * .12), D = 2000;
+    const g0 = grid(s0);
+    const cells = [];
+    for (let j = 0; j < g0.rows; j++) for (let i = 0; i < g0.cols; i++) {
+      const a = g0.v[j * g0.cols + i];
+      if (a < .04) continue;
+      const X = Math.round((m.x + i * s0) * d), Y = Math.round((m.y + j * s0) * d);
+      cells.push({
+        X, Y, W: Math.round((m.x + (i + 1) * s0) * d) - X, H: Math.round((m.y + (j + 1) * s0) * d) - Y,
+        L: Math.min(3, Math.ceil(a * 3)), t: .6 * Math.random() + .4 * (i / g0.cols)
+      });
+    }
+    // the sharper steps, drawn once and reused
+    const steps = [1, .7, .5, .34, .22, .14, .08, .045].map(k => s0 * k).filter(s => s * d >= 1.2).map(s => {
+      const g = grid(s), c = document.createElement("canvas");
+      c.width = g.cols; c.height = g.rows;
+      const cx = c.getContext("2d"), id = cx.createImageData(g.cols, g.rows), blocky = s * d >= 3;
+      for (let n = 0; n < g.v.length; n++) {
+        let a = Math.min(1, g.v[n]);
+        if (blocky) a = Math.round(a * 4) / 4;
+        id.data[n * 4] = 247; id.data[n * 4 + 1] = 243; id.data[n * 4 + 2] = 234; id.data[n * 4 + 3] = Math.round(a * 255);
+      }
+      cx.putImageData(id, 0, 0);
+      return { c, s, cols: g.cols, rows: g.rows };
+    });
+    const start = performance.now();
+    f.add((ctx, now) => {
+      const p = (now - start) / D;
+      if (p < .42) {
+        // blocks arrive at random, sweeping left to right; each one flashes as it lands
+        const pa = p / .36;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = "#F7F3EA";
+        for (let L = 1; L <= 3; L++) {
+          ctx.globalAlpha = L / 3;
+          ctx.beginPath();
+          for (const c of cells) if (c.L === L && c.t < pa) ctx.rect(c.X, c.Y, c.W, c.H);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        for (const c of cells) if (c.t < pa && c.t > pa - .07) ctx.rect(c.X - 1, c.Y - 1, c.W + 2, c.H + 2);
+        ctx.fill();
+        return true;
+      }
+      if (p < 1) {
+        const k = Math.floor(((p - .42) / .58) * (steps.length + 1));
+        if (k < steps.length) {
+          const s = steps[k];
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(s.c, m.x, m.y, s.cols * s.s, s.rows * s.s);
+          ctx.imageSmoothingEnabled = true;
+          return true;
+        }
+      }
+      // the real letters take over under a short crossfade, so nothing jumps
+      const out = clamp((now - start - D) / 220);
+      ctx.globalAlpha = 1 - out;
+      ctx.drawImage(m.cv, m.x, m.y, m.w, m.h);
+      if (p < 1) return true;
+      line.classList.remove("hold");
+      if (out < 1) return true;
+      done();
+      return false;
+    });
+  });
+
+  // code: every letter runs through other characters, then locks into place with a flash
+  const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=/<>abcdefghkmnpqrstuvwxyz";
+  FX.code = line => new Promise(done => {
+    const cis = [...line.querySelectorAll(".ci")], chs = cis.map(c => c.parentNode);
+    const ws = chs.map(c => c.getBoundingClientRect().width);
+    chs.forEach((c, k) => { c.style.width = ws[k] + "px"; });
+    line.classList.add("dec");
+    cis.forEach(c => c.classList.add("off"));
+    line.classList.remove("hold");
+    const plan = cis.map((c, i) => {
+      const s = i * 30 + Math.random() * 70;
+      return { c, s, e: s + (calm ? 260 : 560 + Math.random() * 360), on: false, end: false, n: -1 };
+    });
+    const begin = performance.now();
+    const step = now => {
+      const t = now - begin;
+      let left = 0;
+      for (const p of plan) {
+        if (p.end) continue;
+        left++;
+        if (t < p.s) continue;
+        if (!p.on) { p.on = true; p.c.classList.remove("off"); if (!calm) p.c.classList.add("scr"); }
+        if (t >= p.e) {
+          p.end = true;
+          p.c.textContent = p.c.dataset.l;
+          p.c.style.opacity = "";
+          p.c.classList.remove("scr");
+          if (!calm) p.c.classList.add("lock");
+          continue;
+        }
+        if (!calm) {
+          const n = Math.floor(t / 55);
+          if (n !== p.n) {
+            p.n = n;
+            p.c.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            p.c.style.opacity = (.3 + Math.random() * .55).toFixed(2);
+          }
+        }
+      }
+      if (left) { requestAnimationFrame(step); return; }
+      setTimeout(() => {
+        chs.forEach(c => { c.style.width = ""; });
+        cis.forEach(c => c.classList.remove("lock"));
+        line.classList.remove("dec");
+        done();
+      }, 950);
+    };
+    requestAnimationFrame(step);
+  });
+
+  // a copy of a line that sits exactly over it, for the entrances built from copies
+  const copyOf = (line, cls) => {
+    const c = line.cloneNode(true);
+    c.removeAttribute("data-split");
+    c.classList.remove("hold");
+    c.setAttribute("aria-hidden", "true");
+    if (cls) c.classList.add(cls);
+    return c;
+  };
+
+  // scan: a beam of light crosses the line; the outline appears under it and the letters fill in behind
+  FX.scan = line => new Promise(done => {
+    const door = line.parentNode, D = 1300, lag = 240;
+    const timing = (delay, dur) => ({ duration: dur, delay, easing: "cubic-bezier(.65,0,.3,1)", fill: "both" });
+    const shut = "inset(-30% 100% -40% -4%)", open = "inset(-30% -4% -40% -4%)";
+    const ghost = copyOf(line, "ghost");
+    door.appendChild(ghost);
+    line.classList.remove("hold");
+    const runs = [
+      ghost.animate({ clipPath: [shut, open] }, timing(0, D)).finished,
+      line.animate({ clipPath: [shut, open] }, timing(lag, D)).finished
+    ];
+    let box = null;
+    if (!calm) {
+      box = mk("span", "scanbox");
+      box.setAttribute("aria-hidden", "true");
+      const beam = document.createElement("i");
+      box.appendChild(beam);
+      door.appendChild(box);
+      const w = line.getBoundingClientRect().width;
+      beam.animate({ transform: ["translateX(0)", `translateX(${w}px)`] }, timing(0, D));
+      box.animate({ opacity: [1, 1, 0], offset: [0, .85, 1] }, { duration: D + 200, fill: "both" });
+    }
+    Promise.all(runs).then(() => ghost.animate({ opacity: [1, 0] }, { duration: 500, fill: "forwards" }).finished).then(() => {
+      ghost.remove();
+      if (box) box.remove();
+      line.getAnimations().forEach(a => a.cancel());
+      done();
+    });
+  });
+
+  // dust: a wide cloud of dust gathers into the letters
+  FX.dust = line => new Promise(done => {
+    const f = sheet(), m = maskOf(line, f.dpr), d = m.dpr, W = m.cv.width;
+    const a = m.cv.getContext("2d").getImageData(0, 0, W, m.cv.height).data;
+    const g = Math.max(2.5, m.F / 42);
+    const P = [];
+    for (let y = g / 2; y < m.h; y += g) for (let x = g / 2; x < m.w; x += g) {
+      if (a[(Math.floor(y * d) * W + Math.floor(x * d)) * 4 + 3] < 110) continue;
+      const ang = Math.random() * Math.PI * 2, r = calm ? 0 : 150 + Math.random() * 700;
+      P.push({ x: m.x + x, y: m.y + y, sx: Math.cos(ang) * r, sy: Math.sin(ang) * r * .6, dl: (x / m.w) * .24 + Math.random() * .14, L: 1 + Math.floor(Math.random() * 3) });
+    }
+    const D = 2200, begin = performance.now();
+    f.add((ctx, now) => {
+      const p = (now - begin) / D;
+      // the sharp letters come up under the dust, then hand over to the real ones with a short crossfade
+      const crisp = clamp((p - .76) / .18) * (1 - clamp((now - begin - D) / 220)), dust = 1 - clamp((p - .84) / .16);
+      if (crisp > 0) { ctx.globalAlpha = crisp; ctx.drawImage(m.cv, m.x, m.y, m.w, m.h); }
+      ctx.fillStyle = "#F7F3EA";
+      for (let L = 1; L <= 3; L++) {
+        ctx.globalAlpha = dust * (.45 + L * .18);
+        ctx.beginPath();
+        for (const o of P) {
+          if (o.L !== L) continue;
+          const lp = clamp((p - o.dl) / .42);
+          if (lp <= 0) continue;
+          const e = 1 - Math.pow(1 - lp, 4), sz = .7 + g * .8 * e;
+          ctx.rect(o.x + o.sx * (1 - e) - sz / 2, o.y + o.sy * (1 - e) - sz / 2, sz, sz);
+        }
+        ctx.fill();
+      }
+      if (p < 1) return true;
+      line.classList.remove("hold");
+      if (crisp > 0) return true;
+      done();
+      return false;
+    });
+  });
+
+  // glass: the line arrives through the ribs of the glass, each rib bending it into place
+  FX.glass = line => new Promise(done => {
+    const door = line.parentNode, rw = reedWidth();
+    const r = line.getBoundingClientRect();
+    const runs = [], strips = [];
+    for (let k = Math.floor(r.left / rw); k < Math.ceil(r.right / rw); k++) {
+      const L = Math.max(0, k * rw - r.left), R = Math.max(0, r.right - (k + 1) * rw);
+      const strip = mk("span", "strip");
+      strip.setAttribute("aria-hidden", "true");
+      strip.style.width = r.width + "px";
+      strip.style.height = r.height + "px";
+      strip.style.clipPath = `inset(-40% ${R}px -50% ${L}px)`;
+      const c = copyOf(line);
+      c.style.transformOrigin = `${L + (r.width - L - R) / 2}px 50%`;
+      strip.appendChild(c);
+      door.appendChild(strip);
+      strips.push(strip);
+      const dx = calm ? 0 : (Math.random() - .5) * rw * 2.4;
+      const dy = calm ? 0 : (Math.random() - .5) * r.height * .55;
+      const sx = calm ? 1 : 1.15 + Math.random() * .6;
+      runs.push(c.animate([
+        { transform: `translate(${dx}px, ${dy}px) scaleX(${sx})`, filter: "blur(8px)", opacity: 0 },
+        { transform: "none", filter: "blur(0px)", opacity: 1 }
+      ], { duration: 1200, delay: (L / r.width) * 560 + Math.random() * 180, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }).finished);
+    }
+    Promise.all(runs).then(() => {
+      line.classList.remove("hold");
+      requestAnimationFrame(() => { strips.forEach(s => s.remove()); done(); });
+    });
+  });
+
+  const play = () => Promise.all(lines.map((line, li) =>
+    sleep((1150 + li * 320) * q)
+      .then(() => FX[entrance](line))
+      .catch(() => line.classList.remove("hold"))
+  ));
+
   const go = () => {
-    // let the browser settle every letter in its starting place first, so the landing really plays
+    fit();
+    // let the browser settle every letter in its place first, so the entrance really plays
     root.getBoundingClientRect();
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("go")));
-    setTimeout(() => root.classList.add("landed"), 2900 * q);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add("go");
+      play().then(() => root.classList.add("landed"));
+    }));
     start();
   };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
+  const ready = document.fonts
+    ? document.fonts.ready.then(() => document.fonts.load('650 100px "Schibsted Grotesk"')).catch(() => {})
+    : Promise.resolve();
+  ready.then(go);
 
   /* ---------- pause and play ---------- */
   const btn = document.querySelector(".motion"), label = btn.querySelector(".motion__text");
