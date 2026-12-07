@@ -24,8 +24,8 @@
    PICTURE: the glass itself, full screen, bending around the cursor.
    COLOUR and TYPE: navy and plum as light moving through near-black glass; paper only for lettering.
    Schibsted Grotesk.
-   LAYOUT: one screen and one block of type. Each line of the promise is sized to run exactly
-   edge to edge, with real air between the lines, and each line is the way into its part of the site.
+   LAYOUT: one screen. The Center's name, very large, its longest line running edge to edge;
+   beneath it the three lines of the promise, each the way into its part of the site.
    Nothing else but two links. */
 
 @font-face {
@@ -111,7 +111,7 @@ a { color: inherit; }
   display: grid;
   align-content: center;
   min-height: 100svh;
-  padding: clamp(4.5rem, 12vh, 8rem) var(--edge);
+  padding: clamp(4rem, 10vh, 7rem) var(--edge);
 }
 .menu {
   position: absolute;
@@ -123,7 +123,7 @@ a { color: inherit; }
   padding: clamp(1rem, 2.2vw, 1.9rem) 0 0;
   list-style: none;
   opacity: 0;
-  transition: opacity 1.2s var(--ease) calc(var(--q) * 2300ms);
+  transition: opacity 1.2s var(--ease) calc(var(--q) * 3300ms);
 }
 .go .menu { opacity: 1; }
 .menu a {
@@ -145,70 +145,66 @@ a { color: inherit; }
 }
 .menu a:hover::after, .menu a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 
-/* ---------- the promise: one block of type, every line running edge to edge ---------- */
-.doors { display: grid; justify-items: center; gap: clamp(1.25rem, 5.2vh, 3.4rem); }
-.door { position: relative; display: block; max-width: 100%; text-decoration: none; transition: opacity .7s var(--ease); }
-.door__line {
+/* ---------- the Center's name, as large as the screen allows ---------- */
+.stage { display: grid; justify-self: center; width: max-content; max-width: 100%; gap: clamp(2rem, 7vh, 4.75rem); }
+.name { margin: 0; font-size: inherit; font-weight: 650; }
+.name__type {
   display: block;
   width: max-content;
-  font-size: 8.4vw;
-  font-weight: 650;
-  line-height: .86;
-  letter-spacing: -.05em;
+  font-size: 14vw;
+  line-height: .84;
+  letter-spacing: -.055em;
   white-space: nowrap;
   text-shadow: 0 .03em .4em rgb(0 0 0 / .35);
 }
-.row { display: inline; }
+.name .row { display: block; width: max-content; }
+.name .ch { overflow: visible; }
+.name .ci::after { content: none; }
+
+/* ---------- the promise beneath it: three ways in ---------- */
+.doors { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .5rem 2rem; }
+.door { position: relative; display: block; padding-block: .35em; text-decoration: none; transition: opacity .7s var(--ease); }
+.door__line {
+  display: block;
+  width: max-content;
+  font-size: clamp(1.15rem, 2.35vw, 2.5rem);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  text-shadow: 0 .03em .4em rgb(0 0 0 / .35);
+}
 .wd { display: inline-block; white-space: nowrap; }
 .ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
 .ci { position: relative; display: inline-block; transform-origin: 0 100%; }
 .ci::after { content: attr(data-l); position: absolute; left: 0; top: 150%; }
 .hold { visibility: hidden; }
-.landed .ci { transition: transform .8s var(--ease) calc(var(--i) * 13ms); }
+.landed .door .ci { transition: transform .8s var(--ease) calc(var(--i) * 13ms); }
 .landed .door:hover .ci, .landed .door:focus-visible .ci { transform: translate3d(0, -150%, 0); }
 .doors:has(.door:hover) .door:not(:hover),
 .doors:has(.door:focus-visible) .door:not(:focus-visible) { opacity: .3; }
 
-/* phones: each line breaks in two, and every row still runs edge to edge */
-@media (max-width: 40rem) {
-  .row { display: block; width: max-content; }
-  .doors { gap: clamp(1.6rem, 4.6vh, 2.6rem); }
+/* narrower screens: the three ways in stack under the name */
+@media (max-width: 56rem) {
+  .doors { grid-template-columns: 1fr; gap: .2rem; }
+  .door__line { font-size: clamp(1.45rem, 6.8vw, 2.4rem); }
+}
+/* tall phone screens: the name holds the top, the three ways in hold the bottom, the glass between */
+@media (max-width: 56rem) and (max-aspect-ratio: 3/4) {
+  .home { align-content: stretch; grid-template-rows: auto 1fr; }
+  .stage { align-content: space-between; }
 }
 
 /* ---------- the entrances ---------- */
-/* a clear sheet over the page for the entrances that are drawn: pixels and dust */
+/* pixels: the name builds itself out of blocks of light, drawn on a clear sheet over the page */
 .fxc { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
-/* code: each letter cycles through other characters until it locks */
+/* code: each letter of the three lines cycles through other characters until it locks */
 .dec .ch { overflow: visible; }
 .dec .ci::after { visibility: hidden; }
 .ci.off { opacity: 0; }
 .ci.scr { color: #A9B0C0; text-shadow: none; }
 .ci.lock { animation: lock .9s var(--ease); }
 @keyframes lock { from { color: #fff; text-shadow: 0 0 .2em rgb(255 255 255 / .85), 0 0 .6em rgb(170 120 170 / .7); } }
-/* scan: a beam of light passes; it draws the outline, and the letters fill in behind it */
-.ghost, .strip { position: absolute; left: 0; top: 0; pointer-events: none; }
-.ghost { color: transparent; -webkit-text-stroke: max(1px, .009em) rgb(247 243 234 / .8); text-shadow: none; }
-.ghost .ci::after, .strip .ci::after { display: none; }
-.scanbox { position: absolute; left: 0; right: 0; top: -16%; bottom: -24%; overflow: hidden; pointer-events: none; }
-.scanbox i {
-  position: absolute;
-  top: 0; bottom: 0; left: 0;
-  width: 2px;
-  margin-left: -1px;
-  background: #fff;
-  box-shadow: 0 0 8px 1px rgb(255 255 255 / .7), 0 0 34px 6px rgb(170 120 175 / .35);
-}
-.scanbox i::before {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0; right: 100%;
-  width: 16vw;
-  background: linear-gradient(90deg, rgb(247 243 234 / 0), rgb(247 243 234 / .09));
-  -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
-  mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
-}
-/* glass: the line arrives through the ribs of the glass, one rib at a time */
-.strip > .door__line { position: absolute; left: 0; top: 0; will-change: transform, filter, opacity; }
 
 /* only appears for someone moving through the page with the keyboard */
 .motion {
@@ -264,17 +260,20 @@ a { color: inherit; }
     </ul>
   </nav>
 
-  <main id="main">
-    <h1 class="sr">Center for Understanding Antizionism</h1>
+  <main id="main" class="stage">
+    <h1 class="name">
+      <span class="sr">Center for Understanding Antizionism</span>
+      <span class="name__type" data-split aria-hidden="true">Center for|Understanding|Antizionism</span>
+    </h1>
     <nav class="doors" aria-label="Where to begin">
       <a class="door" href="history.html" data-c="navy" aria-label="Know the history. Go to History">
-        <span class="door__line" data-split aria-hidden="true">Know the|history.</span>
+        <span class="door__line" data-split aria-hidden="true">Know the history.</span>
       </a>
       <a class="door" href="claims.html" data-c="plum" aria-label="Spot the claims. Go to Claims">
-        <span class="door__line" data-split aria-hidden="true">Spot the|claims.</span>
+        <span class="door__line" data-split aria-hidden="true">Spot the claims.</span>
       </a>
       <a class="door" href="videos.html" data-c="black" aria-label="Answer with confidence. Go to Videos">
-        <span class="door__line" data-split aria-hidden="true">Answer with|confidence.</span>
+        <span class="door__line" data-split aria-hidden="true">Answer with confidence.</span>
       </a>
     </nav>
   </main>
@@ -292,14 +291,8 @@ a { color: inherit; }
   const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
   const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
-  // the entrance the three lines make; the address can name one: #pixels, #code, #scan, #dust or #glass
-  const NAMES = ["pixels", "code", "scan", "dust", "glass"];
-  const asked = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  const entrance = NAMES.includes(asked) ? asked : "pixels";
-  addEventListener("hashchange", () => location.reload());
-
   // a second visit in the same sitting gets a quicker version of the opening
-  const q = NAMES.includes(asked) ? 1 : (store("cua-seen") ? .5 : 1);
+  const q = store("cua-seen") ? .5 : 1;
   store("cua-seen", "1");
   root.style.setProperty("--q", q);
 
@@ -332,25 +325,28 @@ a { color: inherit; }
       el.appendChild(row);
       if (ri < rows.length - 1) el.appendChild(document.createTextNode(" "));
     });
-    el.classList.add("hold");
   });
+  const nameEl = document.querySelector(".name__type");
+  const nameRows = [...nameEl.querySelectorAll(".row")];
+  const doorLines = [...document.querySelectorAll(".door__line")];
+  const units = [...nameRows, ...doorLines];
+  units.forEach(u => u.classList.add("hold"));
   // whatever happens, the words are never left hidden
-  setTimeout(() => lines.forEach(l => l.classList.remove("hold")), 9000);
+  setTimeout(() => units.forEach(u => u.classList.remove("hold")), 9000);
 
-  /* ---------- size every line so it runs exactly from edge to edge ---------- */
-  const doorsEl = document.querySelector(".doors");
-  const narrow = matchMedia("(max-width: 40rem)");
+  /* ---------- size the name so its longest line runs exactly from edge to edge ---------- */
+  const home = document.querySelector(".home"), stage = document.querySelector(".stage");
   const fit = () => {
-    const avail = doorsEl.clientWidth;
-    const all = [...document.querySelectorAll(".door__line, .row")];
-    all.forEach(el => { el.style.fontSize = ""; });
-    const targets = narrow.matches ? [...document.querySelectorAll(".doors .row")] : lines;
-    targets.forEach(el => { el.style.fontSize = "100px"; });
-    const sizes = targets.map(el => 100 * avail / el.getBoundingClientRect().width);
-    targets.forEach((el, k) => { el.style.fontSize = sizes[k] + "px"; });
-    // on a very wide, short screen, scale the whole block down so it still fits the height
-    const room = innerHeight * (narrow.matches ? .78 : .74), h = doorsEl.getBoundingClientRect().height;
-    if (h > room) targets.forEach((el, k) => { el.style.fontSize = (sizes[k] * room / h) + "px"; });
+    const cs = getComputedStyle(home);
+    const avail = home.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    nameEl.style.fontSize = "100px";
+    let size = 100 * avail / nameEl.getBoundingClientRect().width;
+    nameEl.style.fontSize = size + "px";
+    // on a wide, short screen, scale the name down so the name and the three lines still fit the height
+    const room = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
+    const own = nameEl.getBoundingClientRect().height;
+    const all = own + document.querySelector(".doors").getBoundingClientRect().height + parseFloat(getComputedStyle(stage).rowGap);
+    if (all > room) { size *= Math.max(.3, (room - (all - own)) / own); nameEl.style.fontSize = size + "px"; }
   };
   fit();
   addEventListener("resize", fit);
@@ -762,121 +758,11 @@ void main(){
     requestAnimationFrame(step);
   });
 
-  // a copy of a line that sits exactly over it, for the entrances built from copies
-  const copyOf = (line, cls) => {
-    const c = line.cloneNode(true);
-    c.removeAttribute("data-split");
-    c.classList.remove("hold");
-    c.setAttribute("aria-hidden", "true");
-    if (cls) c.classList.add(cls);
-    return c;
-  };
-
-  // scan: a beam of light crosses the line; the outline appears under it and the letters fill in behind
-  FX.scan = line => new Promise(done => {
-    const door = line.parentNode, D = 1300, lag = 240;
-    const timing = (delay, dur) => ({ duration: dur, delay, easing: "cubic-bezier(.65,0,.3,1)", fill: "both" });
-    const shut = "inset(-30% 100% -40% -4%)", open = "inset(-30% -4% -40% -4%)";
-    const ghost = copyOf(line, "ghost");
-    door.appendChild(ghost);
-    line.classList.remove("hold");
-    const runs = [
-      ghost.animate({ clipPath: [shut, open] }, timing(0, D)).finished,
-      line.animate({ clipPath: [shut, open] }, timing(lag, D)).finished
-    ];
-    let box = null;
-    if (!calm) {
-      box = mk("span", "scanbox");
-      box.setAttribute("aria-hidden", "true");
-      const beam = document.createElement("i");
-      box.appendChild(beam);
-      door.appendChild(box);
-      const w = line.getBoundingClientRect().width;
-      beam.animate({ transform: ["translateX(0)", `translateX(${w}px)`] }, timing(0, D));
-      box.animate({ opacity: [1, 1, 0], offset: [0, .85, 1] }, { duration: D + 200, fill: "both" });
-    }
-    Promise.all(runs).then(() => ghost.animate({ opacity: [1, 0] }, { duration: 500, fill: "forwards" }).finished).then(() => {
-      ghost.remove();
-      if (box) box.remove();
-      line.getAnimations().forEach(a => a.cancel());
-      done();
-    });
-  });
-
-  // dust: a wide cloud of dust gathers into the letters
-  FX.dust = line => new Promise(done => {
-    const f = sheet(), m = maskOf(line, f.dpr), d = m.dpr, W = m.cv.width;
-    const a = m.cv.getContext("2d").getImageData(0, 0, W, m.cv.height).data;
-    const g = Math.max(2.5, m.F / 42);
-    const P = [];
-    for (let y = g / 2; y < m.h; y += g) for (let x = g / 2; x < m.w; x += g) {
-      if (a[(Math.floor(y * d) * W + Math.floor(x * d)) * 4 + 3] < 110) continue;
-      const ang = Math.random() * Math.PI * 2, r = calm ? 0 : 150 + Math.random() * 700;
-      P.push({ x: m.x + x, y: m.y + y, sx: Math.cos(ang) * r, sy: Math.sin(ang) * r * .6, dl: (x / m.w) * .24 + Math.random() * .14, L: 1 + Math.floor(Math.random() * 3) });
-    }
-    const D = 2200, begin = performance.now();
-    f.add((ctx, now) => {
-      const p = (now - begin) / D;
-      // the sharp letters come up under the dust, then hand over to the real ones with a short crossfade
-      const crisp = clamp((p - .76) / .18) * (1 - clamp((now - begin - D) / 220)), dust = 1 - clamp((p - .84) / .16);
-      if (crisp > 0) { ctx.globalAlpha = crisp; ctx.drawImage(m.cv, m.x, m.y, m.w, m.h); }
-      ctx.fillStyle = "#F7F3EA";
-      for (let L = 1; L <= 3; L++) {
-        ctx.globalAlpha = dust * (.45 + L * .18);
-        ctx.beginPath();
-        for (const o of P) {
-          if (o.L !== L) continue;
-          const lp = clamp((p - o.dl) / .42);
-          if (lp <= 0) continue;
-          const e = 1 - Math.pow(1 - lp, 4), sz = .7 + g * .8 * e;
-          ctx.rect(o.x + o.sx * (1 - e) - sz / 2, o.y + o.sy * (1 - e) - sz / 2, sz, sz);
-        }
-        ctx.fill();
-      }
-      if (p < 1) return true;
-      line.classList.remove("hold");
-      if (crisp > 0) return true;
-      done();
-      return false;
-    });
-  });
-
-  // glass: the line arrives through the ribs of the glass, each rib bending it into place
-  FX.glass = line => new Promise(done => {
-    const door = line.parentNode, rw = reedWidth();
-    const r = line.getBoundingClientRect();
-    const runs = [], strips = [];
-    for (let k = Math.floor(r.left / rw); k < Math.ceil(r.right / rw); k++) {
-      const L = Math.max(0, k * rw - r.left), R = Math.max(0, r.right - (k + 1) * rw);
-      const strip = mk("span", "strip");
-      strip.setAttribute("aria-hidden", "true");
-      strip.style.width = r.width + "px";
-      strip.style.height = r.height + "px";
-      strip.style.clipPath = `inset(-40% ${R}px -50% ${L}px)`;
-      const c = copyOf(line);
-      c.style.transformOrigin = `${L + (r.width - L - R) / 2}px 50%`;
-      strip.appendChild(c);
-      door.appendChild(strip);
-      strips.push(strip);
-      const dx = calm ? 0 : (Math.random() - .5) * rw * 2.4;
-      const dy = calm ? 0 : (Math.random() - .5) * r.height * .55;
-      const sx = calm ? 1 : 1.15 + Math.random() * .6;
-      runs.push(c.animate([
-        { transform: `translate(${dx}px, ${dy}px) scaleX(${sx})`, filter: "blur(8px)", opacity: 0 },
-        { transform: "none", filter: "blur(0px)", opacity: 1 }
-      ], { duration: 1200, delay: (L / r.width) * 560 + Math.random() * 180, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }).finished);
-    }
-    Promise.all(runs).then(() => {
-      line.classList.remove("hold");
-      requestAnimationFrame(() => { strips.forEach(s => s.remove()); done(); });
-    });
-  });
-
-  const play = () => Promise.all(lines.map((line, li) =>
-    sleep((1150 + li * 320) * q)
-      .then(() => FX[entrance](line))
-      .catch(() => line.classList.remove("hold"))
-  ));
+  // the name builds itself row by row out of pixels; then the three lines decode beneath it
+  const play = () => Promise.all([
+    ...nameRows.map((row, k) => sleep((1150 + k * 260) * q).then(() => FX.pixels(row))),
+    ...doorLines.map((line, k) => sleep((2750 + k * 200) * q).then(() => FX.code(line)))
+  ].map(run => run.catch(() => {}))).then(() => units.forEach(u => u.classList.remove("hold")));
 
   const go = () => {
     fit();
