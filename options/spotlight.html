@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight | Center for Understanding Antizionism</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Option: Spotlight
+   Understanding as light. The promise waits in the dark as outlines; a soft beam,
+   led by the cursor or drifting on its own, turns the words solid as it passes.
+   Below, the three parts slide past sideways as you scroll, each in its own colour,
+   and the featured claim gets marked with a teal highlighter. */
+
+.lamp {
+  position: relative;
+  height: 100svh;
+  min-height: 40rem;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #10213f 0%, var(--deep) 60%);
+  --x: 40%; --y: 50%; --r: clamp(170px, 23vw, 420px);
+}
+.lamp__glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--r) * 3.2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--teal) 55%, transparent) 0%, color-mix(in srgb, var(--plum) 40%, transparent) 38%, transparent 68%);
+  filter: blur(30px);
+  opacity: .75;
+  transform: translate3d(calc(var(--gx, 50vw) - 50%), calc(var(--gy, 50vh) - 50%), 0);
+  pointer-events: none;
+}
+.lamp__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  height: 100%;
+}
+.lamp__words {
+  grid-area: 1 / 1;
+  font-size: clamp(3.1rem, .8rem + 7.4vw, 10.25rem);
+  font-weight: 650;
+  line-height: .95;
+  letter-spacing: -.05em;
+}
+.lamp__words > span { display: block; }
+.lamp__words--dim {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--paper) 26%, transparent);
+}
+.lamp__words--lit {
+  color: var(--paper);
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 30%, transparent 100%);
+}
+.lamp__foot {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 3;
+}
+.lamp__foot .wrap {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.lamp__name { color: var(--paper); font-size: 1.0625rem; font-weight: 600; }
+.lamp__hint { color: var(--muted); font-size: .9375rem; }
+@media (hover: none) { .lamp__hint { display: none; } }
+
+/* the three parts slide past */
+.slide { position: relative; height: 330vh; }
+.slide__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-content: center; }
+.slide__track {
+  display: flex;
+  gap: 2vw;
+  width: max-content;
+  padding-inline: var(--gutter);
+  transform: translate3d(var(--tx, 0px), 0, 0);
+  will-change: transform;
+}
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 80vw;
+  height: min(76svh, 46rem);
+  padding: clamp(1.75rem, 3.5vw, 3.25rem);
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--c);
+  color: var(--paper);
+  text-decoration: none;
+}
+.panel--history { --c: var(--navy); box-shadow: inset 0 0 0 1px var(--hair); }
+.panel--claims { --c: var(--plum); }
+.panel--answers { --c: var(--teal); }
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(40% 50% at var(--lx, 70%) 30%, color-mix(in srgb, var(--paper) 12%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.panel__name { position: relative; font-size: 1.1875rem; font-weight: 700; }
+.panel__line {
+  position: relative;
+  display: block;
+  font-size: clamp(2.8rem, 1rem + 7vw, 9.5rem);
+  font-weight: 650;
+  line-height: .95;
+  letter-spacing: -.05em;
+  transform: translate3d(var(--px, 0px), 0, 0);
+}
+.panel__go { position: relative; display: flex; width: fit-content; align-items: center; gap: 1rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); font-size: 1.1875rem; font-weight: 700; }
+.panel__go i { display: block; width: 3rem; height: 1.5px; background: currentColor; transition: width .8s var(--ease); }
+.panel:hover .panel__go i, .panel:focus-visible .panel__go i { width: 7rem; }
+
+.slide__bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(1.5rem, 4vh, 3rem); height: 2px; background: var(--hair); }
+.slide__bar i { display: block; height: 100%; background: var(--paper); transform-origin: left; transform: scaleX(var(--prog, 0)); }
+
+@media (max-width: 56rem) {
+  .slide { height: auto; }
+}
+.still .slide { height: auto; }
+.still .slide__stick { position: static; height: auto; padding-block: 4rem; }
+.still .slide__track { flex-direction: column; width: auto; gap: 1rem; }
+.still .panel { width: 100%; }
+.still .slide__bar { display: none; }
+@media (max-width: 56rem) {
+  .slide__stick { position: static; height: auto; padding-block: 4rem; }
+  .slide__track { flex-direction: column; width: auto; transform: none; gap: 1rem; }
+  .panel { width: 100%; height: auto; min-height: 24rem; }
+  .slide__bar { display: none; }
+}
+
+/* featured claim with a highlighter stroke */
+.feature { padding-block: clamp(7rem, 14vw, 12rem) clamp(5rem, 10vw, 8rem); }
+.feature__head { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--hair); }
+.feature__head h2 { color: var(--paper); font-size: 1.1875rem; font-weight: 700; }
+.more { color: var(--paper); font-weight: 650; text-decoration-color: color-mix(in srgb, var(--paper) 40%, transparent); text-underline-offset: .3em; }
+.quote {
+  margin-block: clamp(3rem, 6vw, 5rem);
+  color: var(--paper);
+  font-size: clamp(2.6rem, 1rem + 5.6vw, 7rem);
+  font-weight: 620;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.quote mark {
+  color: inherit;
+  background: linear-gradient(var(--teal), var(--teal)) no-repeat 0 88% / 0% .34em;
+  transition: background-size 1.6s var(--ease) .2s;
+}
+.quote.on mark { background-size: 100% .34em; }
+.quote .ghost { color: var(--paper); text-decoration: none; }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+.note { display: grid; gap: 1rem; align-content: start; padding-top: 1rem; border-top: 1.5px solid var(--paper); }
+.note h3 { color: var(--paper); font-size: 1.1875rem; font-weight: 700; }
+@media (max-width: 44.99rem) { .notes { grid-template-columns: 1fr; } }
+
+.watch { padding-block: clamp(3rem, 6vw, 5rem) clamp(6rem, 12vw, 10rem); }
+.watch__head { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.watch__head h2 { color: var(--paper); font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); font-weight: 620; letter-spacing: -.04em; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.4vw, 2.25rem); }
+@media (max-width: 62rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 38rem) { .grid { grid-template-columns: 1fr; } }
+
+.welcome { padding-block: clamp(6rem, 12vw, 10rem) 0; }
+.welcome .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.welcome h2 { color: var(--paper); font-size: clamp(2.4rem, 1rem + 4vw, 5rem); font-weight: 620; line-height: .98; letter-spacing: -.045em; }
+.welcome__side { display: grid; justify-items: start; gap: 2rem; }
+@media (max-width: 52rem) { .welcome .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="spotlight.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Center for Understanding Antizionism</a>
+    <nav aria-label="Main"><ul class="menu">
+      <li><a href="../history.html">History</a></li>
+      <li><a href="../claims.html">Claims</a></li>
+      <li><a href="../videos.html">Videos</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <section class="lamp" id="lamp">
+    <div class="lamp__glow" aria-hidden="true"></div>
+    <div class="wrap lamp__inner" id="lampInner">
+      <p class="lamp__words lamp__words--dim" aria-hidden="true"><span>Know the history.</span><span>Spot the claims.</span><span>Answer with confidence.</span></p>
+      <h1 class="lamp__words lamp__words--lit"><span>Know the history.</span><span>Spot the claims.</span><span>Answer with confidence.</span></h1>
+    </div>
+    <div class="lamp__foot"><div class="wrap">
+      <p class="lamp__name">Center for Understanding Antizionism</p>
+      <p class="lamp__hint">Move the light across the words</p>
+    </div></div>
+  </section>
+
+  <section class="slide" id="slide" aria-label="The three parts">
+    <div class="slide__stick">
+      <div class="slide__track" id="slideTrack">
+        <a class="panel panel--history" href="../history.html"><span class="panel__name">History</span><span><span class="panel__line">Know the history.</span><span class="panel__go">Enter<i></i></span></span></a>
+        <a class="panel panel--claims" href="../claims.html"><span class="panel__name">Claims</span><span><span class="panel__line">Spot the claims.</span><span class="panel__go">Enter<i></i></span></span></a>
+        <a class="panel panel--answers" href="../videos.html"><span class="panel__name">Videos</span><span><span class="panel__line">Answer with confidence.</span><span class="panel__go">Enter<i></i></span></span></a>
+      </div>
+      <div class="slide__bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="welcome" aria-labelledby="welcome-title">
+    <div class="wrap">
+      <h2 id="welcome-title">Center for Understanding Antizionism</h2>
+      <div class="welcome__side">
+        <div class="blank"><b>Your words go here</b><span>A short welcome of two or three sentences: what the Center is and who it is for.</span></div>
+        <a class="pill" href="../history.html">Start with the history</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="feature-title">
+    <div class="wrap">
+      <div class="feature__head"><h2 id="feature-title">Featured claim</h2><a class="more" href="../claims.html">All claims</a></div>
+      <p class="quote" id="quote">&ldquo;<mark><span class="ghost">A claim people make</span></mark>&rdquo;</p>
+      <div class="notes">
+        <div class="note"><h3>What it means</h3><div class="blank"><b>Your words go here</b><span>What the phrase really says, where it comes from, and what it leaves out.</span></div></div>
+        <div class="note"><h3>How to answer</h3><div class="blank"><b>Your words go here</b><span>A short, confident reply someone can give when they hear it.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="watch" aria-labelledby="watch-title">
+    <div class="wrap">
+      <div class="watch__head"><h2 id="watch-title">Latest videos</h2><a class="more" href="../videos.html">All videos</a></div>
+      <div class="grid">
+        <figure class="video"><div class="video__frame"><span class="video__play"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></span><span class="video__note">Video to add</span></div><figcaption><h3 class="video__title"><span class="ghost">Video title</span></h3><p class="video__caption"><span class="ghost">One line about the video</span></p></figcaption></figure>
+        <figure class="video"><div class="video__frame"><span class="video__play"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></span><span class="video__note">Video to add</span></div><figcaption><h3 class="video__title"><span class="ghost">Video title</span></h3><p class="video__caption"><span class="ghost">One line about the video</span></p></figcaption></figure>
+        <figure class="video"><div class="video__frame"><span class="video__play"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></span><span class="video__note">Video to add</span></div><figcaption><h3 class="video__title"><span class="ghost">Video title</span></h3><p class="video__caption"><span class="ghost">One line about the video</span></p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__main">
+      <div class="foot__about"><p class="foot__name">Center for Understanding Antizionism</p><p class="foot__tag">Know the history. Spot the claims. Answer with confidence.</p></div>
+      <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="../history.html">History</a></li><li><a href="../claims.html">Claims</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../about.html">About</a></li></ul></nav>
+      <div><h2>Contact</h2><ul><li><span class="ghost">Your email address</span></li><li><a href="../about.html#contact">More ways to reach us</a></li></ul></div>
+    </div>
+    <div class="foot__bottom"><p>&copy; 2026 Center for Understanding Antizionism</p><a href="#lamp">Back to top</a></div>
+  </div>
+</footer>
+
+<nav class="tag" aria-label="Home page options">
+  <a href="living-color.html">Living color</a>
+  <a href="spotlight.html" aria-current="page">Spotlight</a>
+  <a href="moving-type.html">Moving type</a>
+</nav>
+
+<script>
+{
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) document.documentElement.classList.add("still");
+  const lamp = document.getElementById("lamp"), inner = document.getElementById("lampInner");
+  const words = lamp.querySelector(".lamp__words--lit");
+
+  /* ---------- the light ---------- */
+  let x = -300, y = 0, tx = 0, ty = 0, lastMove = -1e9, visible = true;
+  const t0 = performance.now();
+  lamp.addEventListener("pointermove", e => {
+    const b = lamp.getBoundingClientRect();
+    tx = e.clientX - b.left; ty = e.clientY - b.top; lastMove = performance.now();
+  });
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(lamp);
+  const tick = now => {
+    const w = lamp.clientWidth, h = lamp.clientHeight, s = (now - t0) / 1000;
+    if (now - lastMove > 2600) {
+      // drifts across the words on its own
+      const wb = words.getBoundingClientRect(), lb0 = lamp.getBoundingClientRect();
+      tx = wb.left - lb0.left + wb.width * (.5 + .42 * Math.sin(s * .32 - 1.4));
+      ty = wb.top - lb0.top + wb.height * (.5 + .38 * Math.sin(s * .51 + .6));
+    }
+    const k = now - lastMove > 2600 ? .03 : .12;
+    x += (tx - x) * k; y += (ty - y) * k;
+    const ib = words.getBoundingClientRect(), lb = lamp.getBoundingClientRect();
+    lamp.style.setProperty("--x", (x - (ib.left - lb.left)) + "px");
+    lamp.style.setProperty("--y", (y - (ib.top - lb.top)) + "px");
+    lamp.style.setProperty("--gx", x + "px");
+    lamp.style.setProperty("--gy", y + "px");
+  };
+  const loop = now => { if (visible) tick(now); requestAnimationFrame(loop); };
+  if (still) {
+    lamp.style.setProperty("--r", "200vmax");
+  } else requestAnimationFrame(loop);
+
+  /* ---------- the three parts slide sideways ---------- */
+  const slide = document.getElementById("slide"), track = document.getElementById("slideTrack");
+  const panels = [...track.children], bar = slide.querySelector(".slide__bar");
+  const wide = matchMedia("(min-width: 56rem)");
+  const onScroll = () => {
+    if (!wide.matches) { track.style.removeProperty("--tx"); return; }
+    const b = slide.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -b.top / (b.height - innerHeight)));
+    const travel = track.scrollWidth - innerWidth;
+    track.style.setProperty("--tx", (-p * travel).toFixed(1) + "px");
+    bar.style.setProperty("--prog", p.toFixed(3));
+    panels.forEach(pn => {
+      const r = pn.getBoundingClientRect();
+      const c = (r.left + r.width / 2 - innerWidth / 2) / innerWidth;   // -1..1 around the middle
+      pn.querySelector(".panel__line").style.setProperty("--px", (c * -6).toFixed(2) + "vw");
+      pn.style.setProperty("--lx", (50 - c * 40).toFixed(1) + "%");
+    });
+  };
+  if (!still) { addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); }
+  onScroll();
+
+  /* ---------- highlighter on the featured claim ---------- */
+  const quote = document.getElementById("quote");
+  new IntersectionObserver(e => { if (e[0].isIntersecting) quote.classList.add("on"); }, { threshold: .6 }).observe(quote);
+}
+</script>
+</body>
+</html>

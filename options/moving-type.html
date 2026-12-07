@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving type | Center for Understanding Antizionism</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Option: Moving type
+   The letters themselves move. The promise is set very large and every letter
+   thickens as the cursor passes (a slow wave runs through it when nobody is
+   pointing). Scrolling on, the page washes from navy to plum to teal as each part
+   takes the stage, and the claims run past in two belts. */
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- opening screen ---------- */
+.type {
+  position: relative;
+  height: 100svh;
+  min-height: 40rem;
+  overflow: hidden;
+  background: var(--deep);
+}
+.type__haze {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(38% 42% at 18% 22%, color-mix(in srgb, var(--plum) 42%, transparent), transparent 70%),
+    radial-gradient(42% 46% at 86% 84%, color-mix(in srgb, var(--teal) 40%, transparent), transparent 70%),
+    radial-gradient(60% 60% at 60% 40%, color-mix(in srgb, var(--navy) 90%, transparent), transparent 75%);
+  filter: blur(20px);
+  animation: haze 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes haze {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08); }
+  100% { transform: translate3d(-3%, 3%, 0) rotate(-6deg) scale(1.02); }
+}
+.type__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  height: 100%;
+}
+.kin {
+  color: var(--paper);
+  font-size: clamp(3rem, .6rem + 7vw, 10rem);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+.kin__line { display: block; white-space: nowrap; }
+.wd { display: inline-block; white-space: nowrap; }
+.ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, .45em, 0);
+  transition: opacity .9s var(--ease) var(--d, 0ms), transform 1.2s var(--ease) var(--d, 0ms);
+}
+.ready .ch { opacity: 1; transform: none; }
+.type__foot {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 3;
+}
+.type__foot .wrap {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.type__name { color: var(--paper); font-size: 1.0625rem; font-weight: 600; }
+.type__hint { color: var(--muted); font-size: .9375rem; }
+@media (hover: none) { .type__hint { display: none; } }
+@media (max-width: 47.99rem) {
+  .kin { font-size: clamp(2.9rem, 13.5vw, 5.5rem); line-height: 1; }
+  .kin__line { white-space: normal; }
+}
+
+/* ---------- colour wash through the three parts ---------- */
+.shift { position: relative; height: 400vh; }
+.shift__stick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg, var(--navy));
+}
+.shift__stick::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 80% 10%, color-mix(in srgb, var(--paper) 9%, transparent), transparent 70%),
+              radial-gradient(60% 60% at 0% 100%, color-mix(in srgb, #000 22%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.part {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  padding-inline: var(--gutter);
+  color: var(--paper);
+  text-decoration: none;
+  opacity: var(--o, 0);
+  transform: translate3d(0, var(--y, 0px), 0);
+  pointer-events: none;
+}
+.part.is-on { pointer-events: auto; }
+.part__word {
+  display: block;
+  margin-left: -.06em;
+  font-size: clamp(4.5rem, 1rem + 16vw, 19rem);
+  font-weight: 400;
+  line-height: .84;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.part__word .ch { opacity: 1; transform: none; transition: none; }
+.part__under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-top: 1.25rem;
+  border-top: 1.5px solid color-mix(in srgb, var(--paper) 55%, transparent);
+}
+.part__line { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.75rem); font-weight: 600; letter-spacing: -.03em; }
+.part__go { display: inline-flex; align-items: center; gap: 1rem; font-size: 1.1875rem; font-weight: 700; }
+.part__go i { display: block; width: 3rem; height: 1.5px; background: currentColor; transition: width .8s var(--ease); }
+.part:hover .part__go i, .part:focus-visible .part__go i { width: 7rem; }
+.shift__index {
+  position: absolute;
+  left: 0; right: 0; bottom: clamp(1.5rem, 4vh, 3rem);
+  display: flex;
+  gap: 2rem;
+  padding-inline: var(--gutter);
+  color: var(--paper);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.shift__index span { opacity: .4; transition: opacity .5s var(--ease); }
+.shift__index span.is-on { opacity: 1; }
+
+.still .shift { height: auto; }
+.still .shift__stick { position: static; height: auto; background: none; }
+.still .shift__stick::before, .still .shift__index { display: none; }
+.still .part { position: relative; inset: auto; min-height: 70vh; opacity: 1; transform: none; pointer-events: auto; background: var(--c); }
+.still .part__word { font-weight: 800; }
+
+/* ---------- welcome ---------- */
+.welcome { padding-block: clamp(6rem, 12vw, 10rem) 0; }
+.welcome .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.welcome h2 { color: var(--paper); font-size: clamp(2.4rem, 1rem + 4vw, 5rem); font-weight: 620; line-height: .98; letter-spacing: -.045em; }
+.welcome__side { display: grid; justify-items: start; gap: 2rem; }
+@media (max-width: 52rem) { .welcome .wrap { grid-template-columns: 1fr; } }
+
+/* ---------- claims run past in two belts ---------- */
+.belts { padding-block: clamp(7rem, 14vw, 12rem) clamp(4rem, 8vw, 6rem); overflow: hidden; }
+.belts__head { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.belts__head h2 { color: var(--paper); font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); font-weight: 620; letter-spacing: -.04em; }
+.more { color: var(--paper); font-weight: 650; text-decoration-color: color-mix(in srgb, var(--paper) 40%, transparent); text-underline-offset: .3em; }
+.belt { display: flex; width: max-content; padding-block: .15em; font-size: clamp(2.4rem, 1rem + 4.6vw, 6.25rem); font-weight: 620; line-height: 1.1; letter-spacing: -.045em; transform: translate3d(var(--bx, 0px), 0, 0); }
+.belt + .belt { margin-top: .1em; }
+.belt__set { display: flex; align-items: center; flex-shrink: 0; }
+.belt a {
+  color: var(--paper);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .4s var(--ease), -webkit-text-stroke-color .4s var(--ease);
+}
+.belt--outline a { color: transparent; -webkit-text-stroke: 1.2px color-mix(in srgb, var(--paper) 55%, transparent); }
+.belt a:hover { color: var(--teal); -webkit-text-stroke-color: transparent; }
+.belt i { display: block; flex-shrink: 0; width: .26em; height: .26em; margin-inline: .5em; border-radius: 50%; background: var(--plum); }
+.belt i:nth-of-type(even) { background: var(--teal); }
+.belts .blank { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.still .belt { flex-wrap: wrap; width: auto; padding-inline: var(--gutter); transform: none; }
+.still .belt__set + .belt__set { display: none; }
+
+/* ---------- videos ---------- */
+.watch { padding-block: clamp(3rem, 6vw, 5rem) clamp(6rem, 12vw, 10rem); }
+.watch__head { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.watch__head h2 { color: var(--paper); font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); font-weight: 620; letter-spacing: -.04em; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.4vw, 2.25rem); }
+@media (max-width: 62rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 38rem) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="moving-type.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Center for Understanding Antizionism</a>
+    <nav aria-label="Main"><ul class="menu">
+      <li><a href="../history.html">History</a></li>
+      <li><a href="../claims.html">Claims</a></li>
+      <li><a href="../videos.html">Videos</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <section class="type" id="type">
+    <div class="type__haze" aria-hidden="true"></div>
+    <div class="wrap type__inner">
+      <h1 class="kin">
+        <span class="sr">Know the history. Spot the claims. Answer with confidence.</span>
+        <span aria-hidden="true">
+          <span class="kin__line" data-split>Know the history.</span>
+          <span class="kin__line" data-split>Spot the claims.</span>
+          <span class="kin__line" data-split>Answer with confidence.</span>
+        </span>
+      </h1>
+    </div>
+    <div class="type__foot"><div class="wrap">
+      <p class="type__name">Center for Understanding Antizionism</p>
+      <p class="type__hint">Move across the words</p>
+    </div></div>
+  </section>
+
+  <section class="shift" id="shift" aria-label="The three parts">
+    <div class="shift__stick">
+      <a class="part is-on" href="../history.html" style="--c: var(--navy); --o: 1">
+        <span class="part__word" data-split>History</span>
+        <span class="part__under"><span class="part__line">Know the history.</span><span class="part__go">Enter<i></i></span></span>
+      </a>
+      <a class="part" href="../claims.html" style="--c: var(--plum)">
+        <span class="part__word" data-split>Claims</span>
+        <span class="part__under"><span class="part__line">Spot the claims.</span><span class="part__go">Enter<i></i></span></span>
+      </a>
+      <a class="part" href="../videos.html" style="--c: var(--teal)">
+        <span class="part__word" data-split>Videos</span>
+        <span class="part__under"><span class="part__line">Answer with confidence.</span><span class="part__go">Enter<i></i></span></span>
+      </a>
+      <p class="shift__index" aria-hidden="true"><span class="is-on">History</span><span>Claims</span><span>Videos</span></p>
+    </div>
+  </section>
+
+  <section class="welcome" aria-labelledby="welcome-title">
+    <div class="wrap">
+      <h2 id="welcome-title">Center for Understanding Antizionism</h2>
+      <div class="welcome__side">
+        <div class="blank"><b>Your words go here</b><span>A short welcome of two or three sentences: what the Center is and who it is for.</span></div>
+        <a class="pill" href="../history.html">Start with the history</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="belts" aria-labelledby="belts-title">
+    <div class="wrap belts__head"><h2 id="belts-title">Claims explained</h2><a class="more" href="../claims.html">All claims</a></div>
+    <div class="belt" data-dir="-1">
+      <div class="belt__set">
+        <a href="../claims.html">&ldquo;A claim people make&rdquo;</a><i></i>
+        <a href="../claims.html">&ldquo;Another claim&rdquo;</a><i></i>
+        <a href="../claims.html">&ldquo;A claim people make&rdquo;</a><i></i>
+        <a href="../claims.html">&ldquo;Another claim&rdquo;</a><i></i>
+      </div>
+      <div class="belt__set" aria-hidden="true">
+        <a href="../claims.html" tabindex="-1">&ldquo;A claim people make&rdquo;</a><i></i>
+        <a href="../claims.html" tabindex="-1">&ldquo;Another claim&rdquo;</a><i></i>
+        <a href="../claims.html" tabindex="-1">&ldquo;A claim people make&rdquo;</a><i></i>
+        <a href="../claims.html" tabindex="-1">&ldquo;Another claim&rdquo;</a><i></i>
+      </div>
+    </div>
+    <div class="belt belt--outline" data-dir="1">
+      <div class="belt__set">
+        <a href="../claims.html">&ldquo;Another claim&rdquo;</a><i></i>
+        <a href="../claims.html">&ldquo;A claim people make&rdquo;</a><i></i>
+        <a href="../claims.html">&ldquo;Another claim&rdquo;</a><i></i>
+        <a href="../claims.html">&ldquo;A claim people make&rdquo;</a><i></i>
+      </div>
+      <div class="belt__set" aria-hidden="true">
+        <a href="../claims.html" tabindex="-1">&ldquo;Another claim&rdquo;</a><i></i>
+        <a href="../claims.html" tabindex="-1">&ldquo;A claim people make&rdquo;</a><i></i>
+        <a href="../claims.html" tabindex="-1">&ldquo;Another claim&rdquo;</a><i></i>
+        <a href="../claims.html" tabindex="-1">&ldquo;A claim people make&rdquo;</a><i></i>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="blank"><b>Your words go here</b><span>The claims people hear most. Each one will open its full explanation.</span></div>
+    </div>
+  </section>
+
+  <section class="watch" aria-labelledby="watch-title">
+    <div class="wrap">
+      <div class="watch__head"><h2 id="watch-title">Latest videos</h2><a class="more" href="../videos.html">All videos</a></div>
+      <div class="grid">
+        <figure class="video"><div class="video__frame"><span class="video__play"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></span><span class="video__note">Video to add</span></div><figcaption><h3 class="video__title"><span class="ghost">Video title</span></h3><p class="video__caption"><span class="ghost">One line about the video</span></p></figcaption></figure>
+        <figure class="video"><div class="video__frame"><span class="video__play"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></span><span class="video__note">Video to add</span></div><figcaption><h3 class="video__title"><span class="ghost">Video title</span></h3><p class="video__caption"><span class="ghost">One line about the video</span></p></figcaption></figure>
+        <figure class="video"><div class="video__frame"><span class="video__play"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></span><span class="video__note">Video to add</span></div><figcaption><h3 class="video__title"><span class="ghost">Video title</span></h3><p class="video__caption"><span class="ghost">One line about the video</span></p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__main">
+      <div class="foot__about"><p class="foot__name">Center for Understanding Antizionism</p><p class="foot__tag">Know the history. Spot the claims. Answer with confidence.</p></div>
+      <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="../history.html">History</a></li><li><a href="../claims.html">Claims</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../about.html">About</a></li></ul></nav>
+      <div><h2>Contact</h2><ul><li><span class="ghost">Your email address</span></li><li><a href="../about.html#contact">More ways to reach us</a></li></ul></div>
+    </div>
+    <div class="foot__bottom"><p>&copy; 2026 Center for Understanding Antizionism</p><a href="#type">Back to top</a></div>
+  </div>
+</footer>
+
+<nav class="tag" aria-label="Home page options">
+  <a href="living-color.html">Living color</a>
+  <a href="spotlight.html">Spotlight</a>
+  <a href="moving-type.html" aria-current="page">Moving type</a>
+</nav>
+
+<script>
+{
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) document.documentElement.classList.add("still");
+
+  /* split words into letters so each one can change weight on its own */
+  const split = el => {
+    const words = el.textContent.trim().split(/\s+/), out = [];
+    el.textContent = "";
+    words.forEach((w, i) => {
+      const wd = document.createElement("span");
+      wd.className = "wd";
+      for (const c of w) {
+        const ch = document.createElement("span");
+        ch.className = "ch"; ch.textContent = c;
+        wd.appendChild(ch); out.push(ch);
+      }
+      el.appendChild(wd);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+    return out;
+  };
+  const setW = (o, w) => {
+    const r = Math.round(w);
+    if (r !== o.r) { o.r = r; o.el.style.fontWeight = r; }
+  };
+
+  /* ---------- opening: letters thicken near the cursor ---------- */
+  const hero = document.getElementById("type");
+  const heroLines = [...hero.querySelectorAll("[data-split]")];
+  const letters = [];
+  heroLines.forEach((line, li) => split(line).forEach(el => letters.push({ el, li, x: 0, y: 0, w: 400, r: 400 })));
+  letters.forEach((o, i) => o.el.style.setProperty("--d", (120 + i * 16) + "ms"));
+
+  let minX = 0, maxX = 1;
+  const measure = () => {
+    const hb = hero.getBoundingClientRect();
+    minX = 1e9; maxX = -1e9;
+    letters.forEach(o => {
+      const b = o.el.getBoundingClientRect();
+      o.x = b.left - hb.left + b.width / 2; o.y = b.top - hb.top + b.height / 2;
+      minX = Math.min(minX, o.x); maxX = Math.max(maxX, o.x);
+    });
+  };
+
+  let px = -1e4, py = -1e4, lastMove = -1e9, heroOn = true;
+  const t0 = performance.now();
+  hero.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const hb = hero.getBoundingClientRect();
+    px = e.clientX - hb.left; py = e.clientY - hb.top; lastMove = performance.now();
+  });
+  hero.addEventListener("pointerleave", () => { lastMove = -1e9; });
+  new IntersectionObserver(e => { heroOn = e[0].isIntersecting; }).observe(hero);
+
+  const heroTick = now => {
+    const W = hero.clientWidth, t = now - t0;
+    const mouse = now - lastMove < 2400;
+    const R = Math.max(150, W * .12);
+    for (const o of letters) {
+      let target;
+      if (mouse) {
+        const d = Math.hypot(o.x - px, (o.y - py) * 1.3);
+        target = 400 + 500 * Math.exp(-((d / R) ** 2));
+      } else {
+        // a slow wave sweeps across, each line a moment behind the one above
+        const P = 4600, pad = W * .14, span = maxX - minX + pad * 2;
+        const wx = minX - pad + (((t - 300 - o.li * 340) % P + P) % P) / P * span;
+        target = 400 + 500 * Math.exp(-(((o.x - wx) / (W * .12)) ** 2));
+      }
+      o.w += (target - o.w) * (mouse ? .14 : .08);
+      setW(o, o.w);
+    }
+  };
+
+  /* ---------- the three parts: colour wash and letters filling in ---------- */
+  const shift = document.getElementById("shift"), stick = shift.querySelector(".shift__stick");
+  const parts = [...shift.querySelectorAll(".part")];
+  const index = [...shift.querySelectorAll(".shift__index span")];
+  const partLetters = parts.map(p => split(p.querySelector("[data-split]")).map(el => ({ el, w: 400, r: 400 })));
+  const C = [[20, 40, 75], [107, 63, 105], [47, 127, 134]];
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  let f = 0;
+
+  const onScroll = () => {
+    const b = shift.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -b.top / (b.height - innerHeight)));
+    f = p * 3;
+    const c = mix(mix(C[0], C[1], sm(.82, 1.18, f)), C[2], sm(1.82, 2.18, f));
+    stick.style.setProperty("--bg", `rgb(${c.map(Math.round).join(",")})`);
+    const on = Math.min(2, Math.floor(f));
+    parts.forEach((pt, k) => {
+      // one part leaves before the next arrives, so the words never overlap
+      const inn = k === 0 ? 1 : sm(k + .0, k + .12, f);
+      const out = k === 2 ? 0 : sm(k + .86, k + .98, f);
+      const o = inn * (1 - out);
+      pt.style.setProperty("--o", o.toFixed(3));
+      pt.style.setProperty("--y", ((1 - inn) * 60 - out * 60).toFixed(1) + "px");
+      pt.classList.toggle("is-on", k === on);
+    });
+    index.forEach((s, k) => s.classList.toggle("is-on", k === on));
+  };
+  const partTick = () => {
+    partLetters.forEach((ls, k) => {
+      const lp = f - k, n = ls.length;
+      ls.forEach((o, i) => {
+        // each letter thickens in turn as you scroll through its part
+        const target = 400 + 500 * sm(i / n * .55, i / n * .55 + .3, lp);
+        o.w += (target - o.w) * .16;
+        setW(o, o.w);
+      });
+    });
+  };
+
+  /* ---------- the claims belts drift, faster while you scroll ---------- */
+  const belts = [...document.querySelectorAll(".belt")].map(el => ({ el, dir: +el.dataset.dir, x: 0 }));
+  let lastY = scrollY, vel = 0;
+  const beltTick = dt => {
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel += (Math.abs(dy) - vel) * .1;
+    belts.forEach(b => {
+      const half = b.el.scrollWidth / 2;
+      b.x += b.dir * (40 + vel * 9) * dt;
+      b.x = ((b.x % half) - half) % half;
+      b.el.style.setProperty("--bx", b.x.toFixed(1) + "px");
+    });
+  };
+
+  if (still) {
+    letters.forEach(o => setW(o, 650));
+    partLetters.flat().forEach(o => setW(o, 800));
+    document.documentElement.classList.add("ready");
+  } else {
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { measure(); onScroll(); });
+    onScroll();
+    let prev = performance.now();
+    const loop = now => {
+      const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+      if (heroOn) heroTick(now);
+      partTick();
+      beltTick(dt);
+      requestAnimationFrame(loop);
+    };
+    document.fonts.ready.then(() => {
+      measure();
+      requestAnimationFrame(() => document.documentElement.classList.add("ready"));
+      requestAnimationFrame(loop);
+    });
+  }
+}
+</script>
+</body>
+</html>
