@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#14284B"/>
-  <rect x="12" y="15" width="29" height="6" rx="1" fill="#F7F3EA"/>
-  <rect x="12" y="26" width="27" height="6" rx="1" fill="#F7F3EA"/>
-  <rect x="12" y="37" width="40" height="6" rx="1" fill="#F7F3EA"/>
-  <rect x="12" y="48" width="13" height="3" fill="#B98FB6"/>
+  <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="22" height="64" fill="#14284B"/>
+    <rect x="22" width="21" height="64" fill="#6B3F69"/>
+    <rect x="43" width="21" height="64" fill="#2F7F86"/>
+  </g>
 </svg>
